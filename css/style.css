@@ -147,3 +147,13 @@ html.big .seg-b { font-size:.95rem; }
 .o-filter { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .o-drip { stroke:#c9a227; stroke-width:4; stroke-linecap:round; stroke-dasharray:4 4; animation:fflow .6s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .c-flow, .o-drip, .c-pump.spin, .c-blades.spin { animation:none; } }
 .toy-btns { flex-wrap:wrap; } .toy-b { flex:1 1 auto; }
+/* 第5章 ターボ・DPF・尿素 */
+.t-air, .t-ex { fill:none; stroke:#c9d1da; stroke-width:12; stroke-linejoin:round; } .t-air.on { stroke:#9cc9f0; } .t-ex.on { stroke:#b9b2a6; } .t-air { stroke:#cfe3f5; }
+.t-house { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .t-house.turb { fill:#f3e3d6; } .t-blade { fill:#6b7886; } .t-shaft { stroke:#4a5a6c; stroke-width:5; } .t-dot { fill:#1f5fae; }
+.btn.hold { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; }
+.d-body { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .d-body.hot { fill:#ffe2cc; stroke:#c2382c; } .d-cell { stroke:#d8dee5; stroke-width:2; } .d-soot { fill:#2b2b2b; } .d-fill { fill:#8a8a8a; }
+.f-lampc.amber { fill:#ffb21e; } .f-lampc.blink { animation:blink 0.8s steps(2, start) infinite; } @keyframes blink { to { visibility:hidden; } }
+.toy-t.gauge.s { font-size:13px; }
+.u-tank { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .u-liq { fill:#9cd2f0; } .u-liq.bad { fill:#c7d0d8; }
+@media (prefers-reduced-motion: reduce) { .f-lampc.blink { animation:none; opacity:.6; } }
+.toy-b.on { border-style:solid; border-color:var(--pri); background:#e3ecf8; }

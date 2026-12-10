@@ -157,3 +157,5 @@ html.big .seg-b { font-size:.95rem; }
 .u-tank { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .u-liq { fill:#9cd2f0; } .u-liq.bad { fill:#c7d0d8; }
 @media (prefers-reduced-motion: reduce) { .f-lampc.blink { animation:none; opacity:.6; } }
 .toy-b.on { border-style:solid; border-color:var(--pri); background:#e3ecf8; }
+/* Safari の下のツールバーに、いちばん下の文字が隠れないように */
+#app { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }

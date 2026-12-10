@@ -1,16 +1,18 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-8';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-8';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-8';
-import { engineToy } from './engine.js?v=2026.12.11-8';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-8';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-11';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-11';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-11';
+import { engineToy } from './engine.js?v=2026.12.11-11';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-11';
+import { fuelToy } from './fuel.js?v=2026.12.11-11';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-11';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-8';
-const LESSONS = { 1: LESSON1, 2: LESSON2 };
-const GENS = { 1: GENS1, 2: GENS2 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2 }, TEST = { 1: TEST1, 2: TEST2 };
+const APP_VERSION = '2026.12.11-11';
+const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3 };
+const GENS = { 1: GENS1, 2: GENS2, 3: GENS3 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3 };
 const PASS = 4; // 確認テスト：5問中4問で合格
 
 // ---------- 保存（こわれた保存データでも動くように、読むときに直す） ----------
@@ -44,7 +46,7 @@ function rich(text) {
     line.split(/(【[^】]+】)/).forEach(part => {
       const m = part.match(/^【(.+)】$/);
       if (!m) { frag.append(part); return; }
-      const w = WORDS.find(x => x[0].startsWith(m[1])) || WORDS.find(x => x[0].includes(m[1]));
+      const w = WORDS.find(x => x[0] === m[1]) || WORDS.find(x => x[0].startsWith(m[1])) || WORDS.find(x => x[0].includes(m[1])); // 同じ名前を先に（「コモンレール」と「コモンレール式」を取りちがえない）
       frag.append(w ? h('button', { cls: 'term-link', on: { click: () => wordPop(w) } }, m[1]) : h('b', {}, m[1]));
     });
   });
@@ -127,7 +129,7 @@ function lesson(n, i) {
     h('div', { cls: 'msg' + (step.summary ? ' memo' : '') }, step.summary ? rich(step.text) : todoRich(step.text)), host, done,
     h('div', { cls: 'actions' }, prev, next));
   const opt = Object.assign({}, step.opt, { onChange });
-  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt);
+  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt); else if (step.toy === 'fuel') fuelToy(host, opt);
 }
 
 // ---------- 問題の図（歯車をならべた絵。回らない） ----------

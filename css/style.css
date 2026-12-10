@@ -107,3 +107,12 @@ html.big .actions { flex-wrap:wrap; } html.big .actions .btn { flex:1 1 auto; }
 .toy-b { word-break:keep-all; overflow-wrap:anywhere; line-height:1.25; }
 html.big .toy-btns { flex-wrap:wrap; } html.big .toy-b { flex:1 1 auto; }
 html.big .seg-b { font-size:.95rem; }
+/* 第2章 エンジン */
+.wall { fill:#8d99a6; } .head { fill:#6b7886; }
+.port { fill:none; stroke-width:14; stroke-linejoin:round; } .port.in { stroke:#bcd9f2; } .port.ex { stroke:#d8d3cb; }
+.injector { fill:#3a4756; } .v-stem { stroke:#3a4756; stroke-width:4; } .v-head { fill:#3a4756; }
+.gas { fill:#dcecfb; } .gas.in { fill:#cfe6fb; } .gas.comp { fill:#ffd9a8; } .gas.pow { fill:#ffb27a; } .gas.pow.fire { fill:#ff6a2b; } .gas.ex { fill:#cfcfcf; }
+.spray-l { stroke:#1f5fae; stroke-width:3; stroke-dasharray:4 3; }
+.piston { fill:#a9b4bf; stroke:#4a5a6c; stroke-width:2; } .rod { stroke:#5d6b7a; stroke-width:10; stroke-linecap:round; }
+.crank-case { fill:#eef1f5; stroke:#c9d1da; stroke-width:2; } .crank-w { fill:#c9d3de; stroke:#4a5a6c; stroke-width:2; } .crank-c { fill:#4a5a6c; } .crank-pin { fill:#c2382c; }
+.dc { stroke:#8a96a3; stroke-width:2; } .toy-t.open { fill:#1d8a4c; } .toy-t.big { font-size:16px; }

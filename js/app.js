@@ -1,14 +1,16 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-4';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-4';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-4';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-8';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-8';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-8';
+import { engineToy } from './engine.js?v=2026.12.11-8';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-8';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-4';
-const LESSONS = { 1: LESSON1 };
-const GENS = { 1: GENS1 }, PRACTICE = { 1: PRACTICE1 }, TEST = { 1: TEST1 };
+const APP_VERSION = '2026.12.11-8';
+const LESSONS = { 1: LESSON1, 2: LESSON2 };
+const GENS = { 1: GENS1, 2: GENS2 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2 }, TEST = { 1: TEST1, 2: TEST2 };
 const PASS = 4; // 確認テスト：5問中4問で合格
 
 // ---------- 保存（こわれた保存データでも動くように、読むときに直す） ----------
@@ -125,7 +127,7 @@ function lesson(n, i) {
     h('div', { cls: 'msg' + (step.summary ? ' memo' : '') }, step.summary ? rich(step.text) : todoRich(step.text)), host, done,
     h('div', { cls: 'actions' }, prev, next));
   const opt = Object.assign({}, step.opt, { onChange });
-  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt);
+  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt);
 }
 
 // ---------- 問題の図（歯車をならべた絵。回らない） ----------

@@ -1,5 +1,5 @@
 // 第5章：ターボ・DPF・尿素SCR（SVG・自作の絵）。表示や操作はメーカーごとにちがうので、ここは「しくみ」を見るための例。
-import { E } from './mech.js?v=2026.12.11-19';
+import { E } from './mech.js?v=2026.12.11-21';
 
 // ---------- ターボ ----------
 export function turboToy(host, opt = {}) {
@@ -37,7 +37,7 @@ export function turboToy(host, opt = {}) {
     info.append(p);
     if (opt.onChange) opt.onChange({ gas: st.gas, max: st.max });
   }
-  function loop() { st.gas = Math.max(0, Math.min(1, st.gas + (st.hold ? 0.04 : -0.03))); st.max = Math.max(st.max, st.gas); rot += 6 + st.gas * 40; draw(); if (!st.hold && st.gas <= 0) { clearInterval(st.t); st.t = null; } }
+  function loop() { if (!svg.isConnected) { clearInterval(st.t); st.t = null; return; } st.gas = Math.max(0, Math.min(1, st.gas + (st.hold ? 0.04 : -0.03))); st.max = Math.max(st.max, st.gas); rot += 6 + st.gas * 40; draw(); if (!st.hold && st.gas <= 0) { clearInterval(st.t); st.t = null; } }
   // 押すたびに「ふむ」「はなす」が切りかわる（押し続けなくてよい）
   const b = document.createElement('button'); b.className = 'btn toy-b'; b.textContent = 'アクセルをふむ';
   b.onclick = () => { st.hold = !st.hold; b.textContent = st.hold ? 'アクセルをはなす' : 'アクセルをふむ'; b.classList.toggle('on', st.hold); if (!st.t) st.t = setInterval(loop, 60); };

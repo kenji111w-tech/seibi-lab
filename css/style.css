@@ -159,3 +159,13 @@ html.big .seg-b { font-size:.95rem; }
 .toy-b.on { border-style:solid; border-color:var(--pri); background:#e3ecf8; }
 /* Safari の下のツールバーに、いちばん下の文字が隠れないように */
 #app { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+/* 第6章 電気 */
+.b-body { fill:#3a4756; stroke:#1d2430; stroke-width:2; } .b-body + text { fill:#fff; stroke:none; }
+.b-term.plus { fill:#c2382c; } .b-term.minus { fill:#1d2430; stroke:#8a96a3; }
+.b-wire { fill:none; stroke-width:6; stroke-linejoin:round; } .b-wire.k { stroke:#1b1b1b; } .b-wire.r { stroke:#d23a2f; }
+.b-lead { fill:none; stroke-width:3; stroke-dasharray:6 4; } .b-lead.r { stroke:#d23a2f; } .b-lead.k { stroke:#1b1b1b; }
+.toy-t.meter { fill:#ffcf3f; stroke:none; font-size:22px; }
+.e-fly { fill:#c9d3de; stroke:#4a5a6c; stroke-width:2.5; } .e-tooth { fill:#4a5a6c; } .e-pin { fill:#ffd45c; stroke:#8a6a00; stroke-width:2; }
+.e-starter { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .e-starter.on { fill:#ffe2cc; stroke:#c2382c; }
+.e-alt { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .e-alt.on { fill:#dff3e6; stroke:#1d8a4c; } .e-alt.bad { fill:#fdecea; stroke:#c2382c; }
+.e-belt { stroke:#5d6b7a; stroke-width:4; } .e-level { fill:#5fbf7f; } .e-level.low { fill:#e0453a; }

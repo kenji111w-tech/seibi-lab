@@ -130,3 +130,20 @@ html.big .seg-b { font-size:.95rem; }
 .toy-t.low { fill:#8a6a00; } .toy-t.high { fill:#c2382c; }
 .f-panel { fill:#2b3442; } .f-lampc { fill:#3b4452; } .f-drop { fill:#6b7886; } .f-lamp.lit .f-lampc { fill:#ffb21e; } .f-lamp.lit .f-drop { fill:#2b3442; }
 .f-lamp .toy-t.s { fill:#dfe4ea; stroke:none; }
+/* 第4章 冷却・潤滑 */
+.c-engine { fill:#d6e6f5; stroke:#4a5a6c; stroke-width:2.5; }
+.c-rad { fill:#e6ebf0; stroke:#4a5a6c; stroke-width:2.5; } .c-fin { stroke:#9aa7b4; stroke-width:2; }
+.c-blade { fill:#6b7886; } .c-blades.spin, .c-pump.spin { animation:spin 0.6s linear infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.c-pipe { fill:none; stroke:#c9d1da; stroke-width:9; stroke-linecap:round; } .c-pipe.on { stroke:#5aa3e6; } .c-pipe.by { stroke-dasharray:2 0; }
+.c-flow { fill:none; stroke:#ffffff; stroke-width:2.5; stroke-dasharray:4 10; animation:fflow .6s linear infinite; } .c-flow.oil { stroke:#fff3c4; }
+.c-thermo { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .c-thermo.open { fill:#dff3e6; stroke:#1d8a4c; }
+.c-pump { fill:#fff; stroke:#4a5a6c; stroke-width:3; stroke-dasharray:6 4; }
+.c-gbar { fill:#5d6b7a; } .c-gred { fill:#c2382c; } .c-gneedle { fill:#ffcf3f; stroke:#1d2430; stroke-width:2; }
+.toy-t.gauge { fill:#dfe4ea; stroke:none; font-size:15px; }
+.f-lampc.red { fill:#e0453a; } .c-ticon { stroke:#1d2430; stroke-width:2.5; fill:none; stroke-linecap:round; }
+.o-pan { fill:#e6ebf0; stroke:#4a5a6c; stroke-width:2.5; } .o-oil { fill:#c9a227; }
+.o-pipe { fill:none; stroke:#c9d1da; stroke-width:8; stroke-linejoin:round; } .o-pipe.on { stroke:#c9a227; }
+.o-filter { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .o-drip { stroke:#c9a227; stroke-width:4; stroke-linecap:round; stroke-dasharray:4 4; animation:fflow .6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .c-flow, .o-drip, .c-pump.spin, .c-blades.spin { animation:none; } }
+.toy-btns { flex-wrap:wrap; } .toy-b { flex:1 1 auto; }

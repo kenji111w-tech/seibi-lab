@@ -1,12 +1,12 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-3';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-3';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-3';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-4';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-4';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-4';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-3';
+const APP_VERSION = '2026.12.11-4';
 const LESSONS = { 1: LESSON1 };
 const GENS = { 1: GENS1 }, PRACTICE = { 1: PRACTICE1 }, TEST = { 1: TEST1 };
 const PASS = 4; // 確認テスト：5問中4問で合格

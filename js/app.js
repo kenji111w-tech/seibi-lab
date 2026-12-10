@@ -1,0 +1,221 @@
+// 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-3';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-3';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-3';
+
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const KEY = 'seibi-lab-v1';
+const APP_VERSION = '2026.12.11-3';
+const LESSONS = { 1: LESSON1 };
+const GENS = { 1: GENS1 }, PRACTICE = { 1: PRACTICE1 }, TEST = { 1: TEST1 };
+const PASS = 4; // 確認テスト：5問中4問で合格
+
+// ---------- 保存（こわれた保存データでも動くように、読むときに直す） ----------
+function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+function load() {
+  let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
+  s = obj(s); s.chap = obj(s.chap); s.big = s.big === true;
+  for (const k in s.chap) { const c = s.chap[k] = obj(s.chap[k]); c.lesson = c.lesson === true; c.passed = c.passed === true; c.solved = Math.max(0, Math.floor(Number(c.solved)) || 0); c.best = Math.max(0, Math.floor(Number(c.best)) || 0); }
+  return s;
+}
+let save = load();
+function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } }
+const cs = (n) => save.chap[n] = Object.assign({ lesson: false, solved: 0, passed: false, best: 0 }, save.chap[n]);
+const ready = (n) => !!(CHAPTERS[n - 1] && CHAPTERS[n - 1].ready);
+const isOpen = (n) => ready(n) && (n === 1 || cs(n - 1).passed);
+function applySize() { document.documentElement.classList.toggle('big', !!save.big); }
+applySize();
+
+// ---------- 部品 ----------
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs) { if (k === 'on') Object.entries(attrs.on).forEach(([ev, f]) => e.addEventListener(ev, f)); else if (k === 'cls') e.className = attrs[k]; else if (attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  kids.flat(Infinity).filter(c => c != null && c !== false).forEach(c => e.append(c instanceof Node ? c : document.createTextNode(c)));
+  return e;
+}
+// 【ことば】をタップできる点線のことばにする
+function rich(text) {
+  const frag = document.createDocumentFragment();
+  text.split('\n').forEach((line, i) => {
+    if (i) frag.append(h('br'));
+    line.split(/(【[^】]+】)/).forEach(part => {
+      const m = part.match(/^【(.+)】$/);
+      if (!m) { frag.append(part); return; }
+      const w = WORDS.find(x => x[0].startsWith(m[1])) || WORDS.find(x => x[0].includes(m[1]));
+      frag.append(w ? h('button', { cls: 'term-link', on: { click: () => wordPop(w) } }, m[1]) : h('b', {}, m[1]));
+    });
+  });
+  return frag;
+}
+// 「〜しよう」など、やることの文を色つきの太字にする
+function todoRich(t) {
+  const frag = document.createDocumentFragment();
+  (t.match(/(?:[^。（]|（[^）]*）)*(?:。|$)/g) || []).filter(x => x).forEach(sen => {
+    const core = sen.replace(/。$/, '').replace(/（[^）]*）$/, '');
+    frag.append(/(よう|ろう|かな)$/.test(core) ? h('span', { cls: 'todo-in' }, rich(sen)) : rich(sen));
+  });
+  return frag;
+}
+function overlay(content) {
+  const ov = h('div', { cls: 'overlay', on: { click: (e) => { if (e.target === ov) ov.remove(); } } }, h('div', { cls: 'pop', role: 'dialog' }, content, h('button', { cls: 'btn', on: { click: () => ov.remove() } }, '閉じる')));
+  document.body.append(ov); ov.querySelector('.pop .btn').focus();
+}
+function wordPop(w) { overlay([h('h3', {}, w[0]), h('p', {}, w[1])]); }
+function screen(title, back, ...kids) {
+  app.innerHTML = '';
+  app.append(h('header', { cls: 'top' }, back ? h('button', { cls: 'back', on: { click: back } }, '‹ もどる') : h('span'), h('h1', {}, title), h('span')),
+    h('main', {}, ...kids));
+  window.scrollTo(0, 0);
+}
+
+// ---------- タイトル ----------
+function title() {
+  app.innerHTML = '';
+  const started = Object.keys(save.chap).length > 0;
+  app.append(h('div', { cls: 'title' },
+    logo(),
+    h('h1', {}, '整備の学校'),
+    h('p', { cls: 'lead' }, '小さな仕組みから、大型トラック1台まで。指で動かして、しくみと故障さがしを身につけよう。'),
+    h('button', { cls: 'btn primary big', on: { click: map } }, started ? 'つづきから' : 'はじめる'),
+    h('button', { cls: 'btn', on: { click: words } }, 'ことば'),
+    h('button', { cls: 'btn', on: { click: () => { save.big = !save.big; store(); applySize(); title(); } } }, '文字の大きさ：' + (save.big ? '大きい' : 'ふつう')),
+    h('p', { cls: 'note' }, 'これは個人が作った学習用のアプリです。自動車メーカーとは関係ありません。数値の多くは仕組みを学ぶための例です。実際の整備は、車の取扱説明書や整備書の決まりと、資格を持つ人の指示に従ってください。'),
+    h('p', { cls: 'note' }, `版 ${APP_VERSION}（新しい版にならないときは、ページを読みこみ直してください）`)));
+}
+function logo() {
+  const svg = E('svg', { viewBox: '0 0 120 120', class: 'logo', 'aria-hidden': 'true' });
+  E('circle', { cx: 60, cy: 60, r: 56, fill: '#1f3a5f' }, svg);
+  const g = E('g', { transform: 'translate(60 60)' }, svg);
+  E('path', { d: gearPath(14), fill: '#ffcf3f', transform: 'scale(1.25)' }, g);
+  E('circle', { cx: 0, cy: 0, r: 13, fill: '#1f3a5f' }, g);
+  return svg;
+}
+
+// ---------- 章の地図 ----------
+function map() {
+  const list = h('div', { cls: 'chapters' }, CHAPTERS.map(C => {
+    const n = C.no, c = cs(n), open = isOpen(n);
+    const badge = !ready(n) ? h('span', { cls: 'badge lock' }, '準備中') : c.passed ? h('span', { cls: 'badge ok' }, '合格') : open ? h('span', { cls: 'badge' }, c.lesson ? '練習中' : 'はじめよう') : h('span', { cls: 'badge lock' }, '🔒');
+    return h('button', { cls: 'chap' + (open ? '' : ready(n) ? ' locked' : ' future'), 'aria-disabled': open ? null : 'true', on: { click: () => open ? chapter(n) : null } },
+      h('span', { cls: 'chap-no' }, n), h('span', { cls: 'chap-t' }, h('b', {}, C.title), h('small', {}, C.sub)), badge);
+  }));
+  screen('章の地図', title, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。'), list,
+    h('p', { cls: 'small' }, 'このあと作るもの：警告灯・表示灯の図鑑（対処法とどこが悪そうか）、故障さがし、整備士への道（試験の形の練習）。'));
+}
+function chapter(n) {
+  const C = CHAPTERS[n - 1], c = cs(n);
+  screen(`第${n}章 ${C.title}`, map, h('p', { cls: 'guide' }, C.sub),
+    h('button', { cls: 'step' + (c.lesson ? ' done' : ''), on: { click: () => lesson(n, 0) } }, h('b', {}, '① 見てさわる'), h('small', {}, c.lesson ? '見た（もう一度見られます）' : '指で動かして、しくみを見る')),
+    h('button', { cls: 'step', on: { click: () => practice(n, 0, null) } }, h('b', {}, '② 練習'), h('small', {}, `毎回ちがう問題。正解した数：${c.solved}`)),
+    h('button', { cls: 'step' + (c.passed ? ' done' : ''), on: { click: () => test(n) } }, h('b', {}, '③ 確認テスト（5問）'), h('small', {}, c.passed ? `合格（最高 ${c.best}/5）` : `${PASS}問正解で合格。次の章が開きます`)));
+}
+
+// ---------- 見てさわる ----------
+function lesson(n, i) {
+  const L = LESSONS[n], step = L[i], last = i === L.length - 1;
+  const done = h('div', { cls: 'done', hidden: '' });
+  const next = h('button', { cls: 'btn primary', on: { click: () => { if (last) { cs(n).lesson = true; store(); chapter(n); } else lesson(n, i + 1); } } }, last ? '終わり（章にもどる）' : 'つぎへ');
+  const prev = i ? h('button', { cls: 'btn', on: { click: () => lesson(n, i - 1) } }, 'まえへ') : h('span');
+  const host = h('div', { cls: 'toy-host' });
+  let shown = false;
+  const onChange = (s) => { if (shown || !step.goal) return; if (step.goal(s)) { shown = true; done.hidden = false; done.innerHTML = ''; done.append(h('b', {}, 'できた！ '), rich(step.done)); } };
+  screen(`第${n}章 見てさわる`, () => chapter(n),
+    h('div', { cls: 'dots' }, L.map((_, k) => h('span', { cls: k === i ? 'on' : '' }))),
+    h('div', { cls: 'msg' + (step.summary ? ' memo' : '') }, step.summary ? rich(step.text) : todoRich(step.text)), host, done,
+    h('div', { cls: 'actions' }, prev, next));
+  const opt = Object.assign({}, step.opt, { onChange });
+  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt);
+}
+
+// ---------- 問題の図（歯車をならべた絵。回らない） ----------
+function figGears(ns) {
+  const G = layoutGears(ns, 0, 0), h0 = 2 * (gearR(Math.max(...ns)) + MOD * 2) + 8;
+  const total = G[G.length - 1].x + gearR(ns[ns.length - 1]) + MOD, W = Math.max(total + 16, 200);
+  const svg = E('svg', { viewBox: `0 0 ${W} ${h0 + 22}`, class: 'fig', role: 'img', 'aria-label': `歯車${ns.length}つ` });
+  const dx = (W - total) / 2, as = gearAngles(ns, 0);
+  G.forEach((g, i) => {
+    const grp = E('g', { transform: `translate(${g.x + dx} ${h0 / 2}) rotate(${as[i]})` }, svg);
+    E('path', { d: gearPath(g.n), class: 'gear-body' + (i === 0 ? ' first' : '') }, grp);
+    E('circle', { cx: 0, cy: 0, r: Math.max(5, gearR(g.n) * 0.22), class: 'gear-hub' }, grp);
+    E('text', { x: g.x + dx, y: h0 + 16, class: 'gear-lab' }, svg).textContent = `歯${g.n}`;
+  });
+  return svg;
+}
+
+// ---------- 1問 ----------
+function problemView(prob, ctx) {
+  let answered = false;
+  const fb = h('div', { cls: 'feedback', hidden: '', 'aria-live': 'polite' });
+  const nextBtn = h('button', { cls: 'btn primary', hidden: '', on: { click: ctx.onNext } }, ctx.nextLabel);
+  const list = h('div', { cls: 'choices' }, prob.choices.map((t, k) => h('button', { cls: 'btn choice', on: { click: () => {
+    if (answered) return; answered = true;
+    const ok = k === prob.answer;
+    list.querySelectorAll('.choice').forEach((b, j) => { b.disabled = true; if (j === prob.answer) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+    fb.hidden = false; fb.className = 'feedback ' + (ok ? 'ok' : 'ng'); fb.innerHTML = '';
+    fb.append(h('b', {}, ok ? '正解！' : 'ざんねん。正しい答えは「' + prob.choices[prob.answer] + '」'), h('p', {}, prob.explain));
+    nextBtn.hidden = false; ctx.onResult(ok); nextBtn.focus({ preventScroll: true });
+  } } }, t)));
+  return [h('div', { cls: 'goal' }, h('b', {}, prob.title), h('p', {}, prob.text)), prob.fig ? h('div', { cls: 'fig-host' }, figGears(prob.fig.teeth)) : null, list, fb, h('div', { cls: 'actions' }, nextBtn)];
+}
+const sig = (p) => p.title + '|' + p.text;
+function nextProblem(n, i, last) {
+  const name = PRACTICE[n][i % PRACTICE[n].length];
+  for (let k = 0; k < 20; k++) { const p = GENS[n][name](); if (!last || sig(p) !== sig(last)) return p; }
+  return GENS[n][name]();
+}
+
+// ---------- 練習 ----------
+function practice(n, i, last) {
+  const prob = nextProblem(n, i, last);
+  const counter = h('p', { cls: 'counter' }, `正解した数：${cs(n).solved}`);
+  screen(`第${n}章 練習`, () => chapter(n), counter, ...problemView(prob, {
+    nextLabel: 'つぎの問題', onNext: () => practice(n, i + 1, prob),
+    onResult: (ok) => { if (!ok) return; cs(n).solved++; store(); counter.textContent = `正解した数：${cs(n).solved}`; }
+  }));
+}
+
+// ---------- 確認テスト ----------
+function test(n) {
+  const names = TEST[n].slice(), rec = [];
+  const one = (k) => {
+    const prob = GENS[n][names[k]]();
+    screen(`第${n}章 確認テスト ${k + 1}/${names.length}`, () => chapter(n), ...problemView(prob, {
+      nextLabel: k < names.length - 1 ? 'つぎの問題' : '結果を見る', onNext: () => k < names.length - 1 ? one(k + 1) : result(),
+      onResult: (ok) => rec.push({ ok, prob })
+    }));
+  };
+  const result = () => {
+    const score = rec.filter(r => r.ok).length, pass = score >= PASS, c = cs(n);
+    if (pass) c.passed = true; c.best = Math.max(c.best, score); store();
+    const nextReady = ready(n + 1);
+    const review = rec.map((r, i) => h('div', { cls: 'review-q ' + (r.ok ? 'ok' : 'ng') }, h('b', {}, `${i + 1}. ${r.ok ? '○' : '×'}　${r.prob.title}`),
+      r.ok ? null : [h('p', { cls: 'small' }, r.prob.text), h('p', { cls: 'small' }, '答え：' + r.prob.choices[r.prob.answer] + '。' + r.prob.explain)]));
+    screen(`第${n}章 確認テスト`, () => chapter(n),
+      h('div', { cls: 'result ' + (pass ? 'ok' : 'ng') }, h('p', { cls: 'score' }, `${score} / ${names.length}`),
+        h('p', {}, pass ? (nextReady ? '合格！ 次の章が開きました。' : '合格！ 次の章は、いま作っているところです。') : 'あと少し。練習してから、もう一度ためそう。')),
+      rec.some(r => !r.ok) ? h('p', { cls: 'small' }, 'ふりかえり（まちがえた問題は、答えと説明つき）') : null, ...review,
+      h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: () => test(n) } }, 'もう一度'), h('button', { cls: 'btn primary', on: { click: map } }, '章の地図へ')));
+  };
+  one(0);
+}
+
+// ---------- ことば ----------
+function words() {
+  const input = h('input', { type: 'search', cls: 'search-in', placeholder: '例：トルク、歯車', 'aria-label': 'ことばをさがす' });
+  const list = h('div', {});
+  const draw = () => {
+    const q = input.value.trim(); list.innerHTML = '';
+    WORD_GROUPS.forEach(([g, names]) => {
+      const ws = names.map(nm => WORDS.find(w => w[0] === nm)).filter(w => w && (!q || w[0].includes(q) || w[1].includes(q)));
+      if (ws.length) list.append(h('h3', { cls: 'wg' }, g), h('dl', { cls: 'words' }, ws.map(w => [h('dt', {}, w[0]), h('dd', {}, w[1])])));
+    });
+    if (!list.firstChild) list.append(h('p', { cls: 'small' }, '見つかりませんでした。'));
+  };
+  input.addEventListener('input', draw);
+  screen('ことば', title, h('p', { cls: 'guide' }, 'アプリに出てくることばの意味です。文の中の点線のことばをタップしても、同じ説明が出ます。'), input, list);
+  draw();
+}
+
+window.__dbg = { lesson, chapter, practice, test, map, words, GENS, LESSONS };
+title();

@@ -284,3 +284,11 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 
 /* 1文字のことば（輪・黒・白など）も、押せる範囲を横 44px 以上に */
 .term-link::after { left:50% !important; right:auto !important; width:max(calc(100% + 4px), 44px); transform:translate(-50%, -50%) !important; }
+
+/* 第16章 灯火とバッテリ */
+.lt-cab { fill:#1f5fae; } .lt-glass { fill:#cfe6ff; } .lt-body { fill:#e6ebf2; stroke:#8a96a3; stroke-width:2; } .lt-bumper { fill:#5b6b7f; }
+.lt-lens { fill:#3a4a5c; stroke:#1f2a36; stroke-width:1.5; } .lt-glow { fill:none; stroke-width:3; opacity:.6; }
+.lt-ops { flex-wrap:wrap; } .lt-ops .toy-b { flex:1 1 40%; }
+.lt-ans { display:flex; flex-direction:column; gap:6px; margin-top:8px; } .lt-ans .small { margin:0; }
+.bl-case { fill:#2b3440; } .bl-liq { fill:#9fd3ff; } .bl-liq.low { fill:#ffb21e; } .bl-hit { fill:#f1f4f8; } .bl-cell { cursor:pointer; }
+.bl-line { stroke:#c2382c; stroke-width:2; stroke-dasharray:6 4; }

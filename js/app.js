@@ -1,41 +1,41 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-48';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-48';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-48';
-import { engineToy } from './engine.js?v=2026.12.11-48';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-48';
-import { fuelToy } from './fuel.js?v=2026.12.11-48';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-48';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-48';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-48';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-48';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-48';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-48';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-48';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-48';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-48';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-48';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-48';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-48';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-48';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-48';
-import { truckToy } from './truck.js?v=2026.12.11-48';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-48';
-import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-48';
-import { steerToy, springToy } from './steer.js?v=2026.12.11-48';
-import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-48';
-import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-48';
-import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-48';
-import { toolToy, gapToy } from './tools14.js?v=2026.12.11-48';
-import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-48';
-import { scanToy, aimToy } from './ecu.js?v=2026.12.11-48';
-import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-48';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-48';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-49';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-49';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-49';
+import { engineToy } from './engine.js?v=2026.12.11-49';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-49';
+import { fuelToy } from './fuel.js?v=2026.12.11-49';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-49';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-49';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-49';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-49';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-49';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-49';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-49';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-49';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-49';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-49';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-49';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-49';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-49';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-49';
+import { truckToy } from './truck.js?v=2026.12.11-49';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-49';
+import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-49';
+import { steerToy, springToy } from './steer.js?v=2026.12.11-49';
+import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-49';
+import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-49';
+import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-49';
+import { toolToy, gapToy } from './tools14.js?v=2026.12.11-49';
+import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-49';
+import { scanToy, aimToy } from './ecu.js?v=2026.12.11-49';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-49';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-49';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-48';
+const APP_VERSION = '2026.12.11-49';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11, 12: LESSON12, 13: LESSON13, 14: LESSON14, 15: LESSON15 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11, 12: GENS12, 13: GENS13, 14: GENS14, 15: GENS15 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11, 12: PRACTICE12, 13: PRACTICE13, 14: PRACTICE14, 15: PRACTICE15 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11, 12: TEST12, 13: TEST13, 14: TEST14, 15: TEST15 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -96,7 +96,7 @@ function wordPop(w) { overlay([h('h3', {}, w[0]), h('p', {}, w[1])]); }
 function screen(title, back, ...kids) {
   document.querySelectorAll('.overlay').forEach(o => o.remove());
   app.innerHTML = '';
-  app.append(h('header', { cls: 'top' }, back ? h('button', { cls: 'back', on: { click: back } }, '‹ もどる') : h('span'), h('h1', {}, title), h('span')),
+  app.append(h('header', { cls: 'top' }, back ? h('button', { cls: 'back', 'aria-label': 'もどる', on: { click: back } }, '‹ もどる') : h('span'), h('h1', {}, title), h('span')),
     h('main', {}, ...kids));
   window.scrollTo(0, 0);
 }
@@ -152,7 +152,7 @@ function chapter(n) {
 // ---------- 見てさわる ----------
 function lesson(n, i) {
   const L = LESSONS[n], step = L[i], last = i === L.length - 1;
-  const done = h('div', { cls: 'done', hidden: '' });
+  const done = h('div', { cls: 'done', hidden: '', 'aria-live': 'polite' });
   const next = h('button', { cls: 'btn primary', on: { click: () => { if (last) { cs(n).lesson = true; store(); chapter(n); } else lesson(n, i + 1); } } }, last ? '終わり（章にもどる）' : 'つぎへ');
   const prev = i ? h('button', { cls: 'btn', on: { click: () => lesson(n, i - 1) } }, 'まえへ') : h('span');
   const host = h('div', { cls: 'toy-host' });
@@ -164,6 +164,7 @@ function lesson(n, i) {
     h('div', { cls: 'actions' }, prev, next));
   const opt = Object.assign({}, step.opt, { onChange });
   if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt); else if (step.toy === 'fuel') fuelToy(host, opt); else if (step.toy === 'cool') coolToy(host, opt); else if (step.toy === 'oil') oilToy(host, opt); else if (step.toy === 'turbo') turboToy(host, opt); else if (step.toy === 'dpf') dpfToy(host, opt); else if (step.toy === 'urea') ureaToy(host, opt); else if (step.toy === 'batt') battToy(host, opt); else if (step.toy === 'charge') chargeToy(host, opt); else if (step.toy === 'drive') driveToy(host, opt); else if (step.toy === 'diff') diffToy(host, opt); else if (step.toy === 'air') airToy(host, opt); else if (step.toy === 'slope') slopeToy(host, opt); else if (step.toy === 'nutjob') nutJobToy(host, opt); else if (step.toy === 'mark') markToy(host, opt); else if (step.toy === 'check') checkToy(host, opt); else if (step.toy === 'steer') steerToy(host, opt); else if (step.toy === 'spring') springToy(host, opt); else if (step.toy === 'cal') calToy(host, opt); else if (step.toy === 'book') bookToy(host, opt); else if (step.toy === 'mgr') mgrToy(host, opt); else if (step.toy === 'tool') toolToy(host, opt); else if (step.toy === 'gap') gapToy(host, opt); else if (step.toy === 'scan') scanToy(host, opt); else if (step.toy === 'aim') aimToy(host, opt); else if (step.toy === 'truck') truckToy(host, Object.assign(opt, { goChapter: (c) => isOpen(c) ? chapter(c) : null, goLamp: (id) => lamp(LAMPS.find(x => x.id === id)) }));
+  host.querySelectorAll('.toy-info').forEach(x => x.setAttribute('aria-live', 'polite')); // 見てさわるの説明が変わったら、読み上げにも伝える
 }
 
 // ---------- 問題の図（歯車をならべた絵。回らない） ----------

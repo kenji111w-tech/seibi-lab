@@ -1,5 +1,5 @@
 // 第12章 かじ取りとばね：見てさわる（自作の絵。数値は仕組みを見るための例）
-import { E } from './mech.js?v=2026.12.11-52';
+import { E } from './mech.js?v=2026.12.11-53';
 
 const btn = (text, on, cls = '') => { const b = document.createElement('button'); b.className = 'btn toy-b ' + cls; b.textContent = text; b.onclick = on; return b; };
 
@@ -45,7 +45,7 @@ export function steerToy(host, opt = {}) {
       E('line', { x1: x, y1: ky, x2: x + (i ? -14 : 14), y2: ky + 40, class: 'st-rod' }, g);
     });
     // ナックル（タップ）
-    kx.forEach(x => { const g = part('knuckle', E('g', {}, svg)); E('circle', { cx: x, cy: ky, r: 11, class: 'st-joint' }, g); E('circle', { cx: x, cy: ky, r: 22, class: 'st-hit' }, g); });
+    kx.forEach(x => { const g = part('knuckle', E('g', {}, svg)); E('circle', { cx: x, cy: ky, r: 11, class: 'st-joint' }, g); E('circle', { cx: x, cy: ky, r: 27, class: 'st-hit' }, g); });
     // タイ・ロッド（左右をつなぐ）：腕の先の位置を計算
     const tip = (x, i) => { const r = wa * Math.PI / 180, dx = i ? -14 : 14, dy = 40; return [x + dx * Math.cos(r) - dy * Math.sin(r), ky + dx * Math.sin(r) + dy * Math.cos(r)]; };
     const [ax, ay] = tip(kx[0], 0), [bx, by] = tip(kx[1], 1);

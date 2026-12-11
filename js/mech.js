@@ -149,7 +149,11 @@ export function leverToy(host, opt) {
     info.append(p, q);
     if (opt.onChange) opt.onChange({ b, F });
   }
-  svg.addEventListener('click', e => { const g = e.target.closest && e.target.closest('.lever-spot'); if (g) { b = Number(g.dataset.k); draw(); } });
+  svg.addEventListener('click', e => {
+    // 丸は小さいので、押した所にいちばん近い丸をえらぶ（棒の高さのまわり ±40 の帯の中）
+    const p = svgPoint(svg, e); if (!p || Math.abs(p.y - Y) > 40) return;
+    const k = Math.round((p.x - X0) / U); if (k >= 1 && k <= 5) { b = k; draw(); }
+  });
   draw();
   return { get state() { return { b, F: load * a / b }; } };
 }
@@ -192,3 +196,6 @@ export function wrenchToy(host, opt) {
   draw();
   return { get state() { return { L, F: T / L }; } };
 }
+
+// 押した点を SVG の座標（viewBox）に直す。小さな部品を「いちばん近いもの」で選ぶときに使う
+export function svgPoint(svg, e) { const m = svg.getScreenCTM(); if (!m) return null; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; }

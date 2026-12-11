@@ -1,24 +1,26 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-21';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-21';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-21';
-import { engineToy } from './engine.js?v=2026.12.11-21';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-21';
-import { fuelToy } from './fuel.js?v=2026.12.11-21';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-21';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-21';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-21';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-21';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-21';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-21';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-21';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-26';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-26';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-26';
+import { engineToy } from './engine.js?v=2026.12.11-26';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-26';
+import { fuelToy } from './fuel.js?v=2026.12.11-26';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-26';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-26';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-26';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-26';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-26';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-26';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-26';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-26';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-26';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-21';
-const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6 };
-const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6 };
+const APP_VERSION = '2026.12.11-26';
+const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7 };
+const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7 };
 const PASS = 4; // 確認テスト：5問中4問で合格
 
 // ---------- 保存（こわれた保存データでも動くように、読むときに直す） ----------
@@ -135,7 +137,7 @@ function lesson(n, i) {
     h('div', { cls: 'msg' + (step.summary ? ' memo' : '') }, step.summary ? rich(step.text) : todoRich(step.text)), host, done,
     h('div', { cls: 'actions' }, prev, next));
   const opt = Object.assign({}, step.opt, { onChange });
-  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt); else if (step.toy === 'fuel') fuelToy(host, opt); else if (step.toy === 'cool') coolToy(host, opt); else if (step.toy === 'oil') oilToy(host, opt); else if (step.toy === 'turbo') turboToy(host, opt); else if (step.toy === 'dpf') dpfToy(host, opt); else if (step.toy === 'urea') ureaToy(host, opt); else if (step.toy === 'batt') battToy(host, opt); else if (step.toy === 'charge') chargeToy(host, opt);
+  if (step.toy === 'gear') gearToy(host, opt); else if (step.toy === 'lever') leverToy(host, opt); else if (step.toy === 'wrench') wrenchToy(host, opt); else if (step.toy === 'engine') engineToy(host, opt); else if (step.toy === 'fuel') fuelToy(host, opt); else if (step.toy === 'cool') coolToy(host, opt); else if (step.toy === 'oil') oilToy(host, opt); else if (step.toy === 'turbo') turboToy(host, opt); else if (step.toy === 'dpf') dpfToy(host, opt); else if (step.toy === 'urea') ureaToy(host, opt); else if (step.toy === 'batt') battToy(host, opt); else if (step.toy === 'charge') chargeToy(host, opt); else if (step.toy === 'drive') driveToy(host, opt); else if (step.toy === 'diff') diffToy(host, opt);
 }
 
 // ---------- 問題の図（歯車をならべた絵。回らない） ----------

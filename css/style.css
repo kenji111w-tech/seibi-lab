@@ -169,3 +169,9 @@ html.big .seg-b { font-size:.95rem; }
 .e-starter { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .e-starter.on { fill:#ffe2cc; stroke:#c2382c; }
 .e-alt { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .e-alt.on { fill:#dff3e6; stroke:#1d8a4c; } .e-alt.bad { fill:#fdecea; stroke:#c2382c; }
 .e-belt { stroke:#5d6b7a; stroke-width:4; } .e-level { fill:#5fbf7f; } .e-level.low { fill:#e0453a; }
+/* 第7章 力を伝える */
+.v-box { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .v-box.on { fill:#dff3e6; stroke:#1d8a4c; } .v-box.off { fill:#fdecea; stroke:#c2382c; }
+.v-shaft { stroke:#c9d1da; stroke-width:8; stroke-linecap:round; } .v-shaft.on { stroke:#5d6b7a; }
+.v-diff { fill:#ffd45c; stroke:#8a6a00; stroke-width:2.5; } .v-tire { fill:#2b2b2b; } .v-tread { stroke:#8a8a8a; stroke-width:3; }
+.v-tirec { fill:#2b2b2b; stroke:#5d6b7a; stroke-width:4; } .v-tirec + .gear-mark { stroke:#ffcf3f; }
+.v-road { fill:none; stroke:#d8cfb8; stroke-width:60; stroke-linecap:round; }

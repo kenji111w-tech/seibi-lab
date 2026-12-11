@@ -186,3 +186,14 @@ html.big .seg-b { font-size:.95rem; }
 .w-tire { fill:#2b2b2b; } .w-disc { fill:#c9d3de; stroke:#8a96a3; stroke-width:3; } .w-disc.rust { fill:#c9b29b; } .w-hub { fill:#8a96a3; }
 .w-nut .w-hex { fill:#e6ebf0; stroke:#4a5a6c; stroke-width:2; } .w-hit { fill:transparent; } .w-nut.pick { cursor:pointer; }
 .w-mark { stroke:#e0453a; stroke-width:3; stroke-linecap:round; } .w-found { fill:none; stroke:#ffcf3f; stroke-width:4; }
+/* 警告灯の図鑑 */
+.lamp-list { display:flex; flex-direction:column; gap:8px; margin:8px 0 12px; }
+.lamp-card { display:grid; grid-template-columns:56px 1fr; gap:10px; align-items:center; text-align:left; background:#fff; border:2px solid var(--line); border-left-width:8px; border-radius:12px; padding:10px; min-height:64px; cursor:pointer; }
+.lamp-card.red { border-left-color:#e0453a; } .lamp-card.amber { border-left-color:#ffb21e; }
+.lamp-n { display:flex; flex-direction:column; line-height:1.4; } .lamp-n small { color:var(--sub); font-size:.8rem; }
+.lamp-ic-w { display:inline-grid; place-items:center; background:#1d2430; border-radius:10px; padding:4px; }
+.lamp-ic { fill:currentColor; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; } .lamp-ic.red { color:#ff5a4d; } .lamp-ic.amber { color:#ffb21e; }
+.lamp-ic.blink { animation:blink 1s steps(2, start) infinite; } @media (prefers-reduced-motion: reduce) { .lamp-ic.blink { animation:none; } }
+.lamp-head { display:flex; gap:14px; align-items:center; background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px; } .lamp-head p { margin:2px 0 0; }
+.lamp-ol { margin:4px 0; padding-left:1.4em; } .lamp-ol li { margin:4px 0; }
+.lamp-fig { display:grid; place-items:center; }

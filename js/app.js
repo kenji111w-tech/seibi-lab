@@ -1,28 +1,29 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-30';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-30';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-30';
-import { engineToy } from './engine.js?v=2026.12.11-30';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-30';
-import { fuelToy } from './fuel.js?v=2026.12.11-30';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-30';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-30';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-30';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-30';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-30';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-30';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-30';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-30';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-30';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-30';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-30';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-30';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-30';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-32';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-32';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-32';
+import { engineToy } from './engine.js?v=2026.12.11-32';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-32';
+import { fuelToy } from './fuel.js?v=2026.12.11-32';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-32';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-32';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-32';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-32';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-32';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-32';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-32';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-32';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-32';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-32';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-32';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-32';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-32';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-32';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-30';
+const APP_VERSION = '2026.12.11-32';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -94,6 +95,7 @@ function title() {
     h('h1', {}, '整備の学校'),
     h('p', { cls: 'lead' }, '小さな仕組みから、大型トラック1台まで。指で動かして、しくみと故障さがしを身につけよう。'),
     h('button', { cls: 'btn primary big', on: { click: map } }, started ? 'つづきから' : 'はじめる'),
+    h('button', { cls: 'btn', on: { click: lamps } }, '警告灯の図鑑'),
     h('button', { cls: 'btn', on: { click: words } }, 'ことば'),
     h('button', { cls: 'btn', on: { click: () => { save.big = !save.big; store(); applySize(); title(); } } }, '文字の大きさ：' + (save.big ? '大きい' : 'ふつう')),
     h('p', { cls: 'note' }, 'これは個人が作った学習用のアプリです。自動車メーカーとは関係ありません。数値の多くは仕組みを学ぶための例です。実際の整備は、車の取扱説明書や整備書の決まりと、資格を持つ人の指示に従ってください。'),
@@ -117,7 +119,8 @@ function map() {
       h('span', { cls: 'chap-no' }, n), h('span', { cls: 'chap-t' }, h('b', {}, C.title), h('small', {}, C.sub)), badge);
   }));
   screen('章の地図', title, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。'), list,
-    h('p', { cls: 'small' }, 'このあと作るもの：警告灯・表示灯の図鑑（対処法とどこが悪そうか）、故障さがし、整備士への道（試験の形の練習）。'));
+    h('button', { cls: 'step', on: { click: lamps } }, h('b', {}, '🚨 警告灯の図鑑'), h('small', {}, '意味・対処法・どこが悪そうか・取扱説明書のどこを見るか')),
+    h('p', { cls: 'small' }, 'このあと作るもの：故障さがし、整備士への道（試験の形の練習）。'));
 }
 function chapter(n) {
   const C = CHAPTERS[n - 1], c = cs(n);
@@ -217,6 +220,34 @@ function test(n) {
 }
 
 // ---------- ことば ----------
+// ---------- 警告灯の図鑑 ----------
+const svgEl = (html) => { const d = document.createElement('span'); d.className = 'lamp-ic-w'; d.innerHTML = html; return d; };
+function lamps() {
+  screen('警告灯の図鑑', title,
+    h('p', { cls: 'guide' }, '点いたときの意味と、どうすればよいか。絵は例で、本物の形や色はメーカー・車でちがいます。かならず、その車の取扱説明書でも確かめてください。'),
+    h('p', { cls: 'small' }, '赤：ただちに安全な場所に止める必要があるもの　黄：早めの対処が必要なもの'),
+    h('div', { cls: 'lamp-list' }, LAMPS.map(L => h('button', { cls: 'lamp-card ' + L.color, on: { click: () => lamp(L) } }, svgEl(lampSvg(L, 44)), h('span', { cls: 'lamp-n' }, h('b', {}, L.name), h('small', {}, L.means))))),
+    h('button', { cls: 'step', on: { click: () => lampPractice(0, null) } }, h('b', {}, '練習：警告灯クイズ'), h('small', {}, '絵を見て名前を答える／点いたらどうする'))
+  );
+}
+function lamp(L) {
+  screen(L.name, lamps,
+    h('div', { cls: 'lamp-head ' + L.color }, svgEl(lampSvg(L, 72)), h('div', {}, h('b', {}, L.name), h('p', { cls: 'small' }, L.color === 'red' ? '赤：ただちに安全な場所に止める' : '黄：早めに対処する'))),
+    h('h3', { cls: 'wg' }, '意味'), h('p', {}, L.means),
+    h('h3', { cls: 'wg' }, '対処法'), h('ol', { cls: 'lamp-ol' }, L.action.map(a => h('li', {}, a))),
+    h('h3', { cls: 'wg' }, 'どこが悪そうか'), h('p', {}, L.where),
+    h('h3', { cls: 'wg' }, '取扱説明書で見る所'), h('p', {}, `その車の取扱説明書の${L.manual}。手順や表示は車ごとにちがいます。`),
+    h('p', { cls: 'small' }, `出典：${L.src}`),
+    h('div', { cls: 'actions' }, isOpen(L.ch) ? h('button', { cls: 'btn', on: { click: () => chapter(L.ch) } }, `第${L.ch}章でしくみを見る`) : h('span'), h('button', { cls: 'btn primary', on: { click: lamps } }, '図鑑にもどる')));
+}
+function lampPractice(i, last) {
+  let prob; for (let k = 0; k < 20; k++) { prob = lampQuiz(); if (!last || prob.text + prob.lamp !== last.text + last.lamp) break; }
+  const L = prob.lamp ? LAMPS.find(x => x.id === prob.lamp) : null;
+  const view = problemView(prob, { nextLabel: 'つぎの問題', onNext: () => lampPractice(i + 1, prob), onResult: () => {} });
+  if (L) view.splice(1, 0, h('div', { cls: 'fig-host lamp-fig' }, svgEl(lampSvg(L, 96))));
+  screen('警告灯クイズ', lamps, ...view);
+}
+
 function words() {
   const input = h('input', { type: 'search', cls: 'search-in', placeholder: '例：トルク、歯車', 'aria-label': 'ことばをさがす' });
   const list = h('div', {});
@@ -233,5 +264,5 @@ function words() {
   draw();
 }
 
-window.__dbg = { lesson, chapter, practice, test, map, words, GENS, LESSONS };
+window.__dbg = { lesson, chapter, practice, test, map, words, lamps, lampPractice, GENS, LESSONS };
 title();

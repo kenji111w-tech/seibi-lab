@@ -202,3 +202,8 @@ html.big .seg-b { font-size:.95rem; }
 .tk-part { cursor:pointer; } .tk-hit { fill:transparent; } .tk-box { fill:#ffd45c; stroke:#8a6a00; stroke-width:2; opacity:.92; } .tk-part.seen .tk-box { fill:#bfe3c9; stroke:#1d8a4c; }
 .tk-part.on .tk-box, .tk-part.on .tk-ring { stroke:#c2382c; stroke-width:4; } .tk-ring { fill:none; stroke:#ffd45c; stroke-width:3; stroke-dasharray:6 4; }
 .toy-info .btn.toy-b { margin:6px 6px 0 0; min-height:44px; }
+/* 第11章 日常点検・症状 */
+.chk-card { background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 16px; }
+.chk-area { margin:0; color:var(--sub); font-size:.85rem; } .chk-item { margin:2px 0; font-weight:700; font-size:1.1rem; } .chk-state { margin:6px 0 0; padding:10px 12px; background:#f7f3e8; border-radius:10px; }
+.sym { background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; } .sym p { margin:4px 0; }
+.sym .btn.toy-b { margin:6px 6px 0 0; min-height:44px; }

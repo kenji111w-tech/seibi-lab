@@ -60,7 +60,7 @@ function rule() {
 }
 export const GENS11 = { check, area, rule };
 export const PRACTICE11 = ['check', 'area', 'check', 'rule', 'check', 'area'];
-export const TEST11 = ['check', 'check', 'area', 'rule', 'check'];
+export const TEST11 = ['check', 'area', 'rule', 'check', 'rule'];
 
 // 見てさわる：点検の場面を1つずつ見て「よい／よくない」を選ぶ
 export function checkToy(host, opt = {}) {

@@ -1,5 +1,5 @@
 // 第2章 エンジンの4つの行程（4サイクル・ディーゼル）：見てさわる と 練習問題
-import { STAGES, stageAt } from './engine.js?v=2026.12.11-53';
+import { STAGES, stageAt } from './engine.js?v=2026.12.11-55';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const list = shuffle([right, ...wrongs]); return Object.assign({ kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }, extra); };

@@ -1,6 +1,6 @@
 // 第10章：トラック1台。自作の大型トラック（キャブの下にエンジンがある形）の横からの絵で、装置の場所と役目を見る。
 // 場所は一般的な例。メーカー・車によってちがう（左右・前後・数も）。
-import { E } from './mech.js?v=2026.12.11-53';
+import { E, svgPoint } from './mech.js?v=2026.12.11-55';
 
 // x,y,w,h：絵の中の場所（例）。ch：くわしく学ぶ章。lamp：関係する警告灯（図鑑のid）
 export const TPARTS = [
@@ -68,7 +68,15 @@ export function truckToy(host, opt = {}) {
     if (opt.onChange) opt.onChange({ seen: st.seen.size, right: st.right });
   }
   svg.addEventListener('click', e => {
-    const g = e.target.closest && e.target.closest('.tk-part'); if (!g) return; const id = g.dataset.id;
+    // 部品が小さくならんでいるので、押した所にいちばん近い部品をえらぶ（四角からの距離が 14 以内。タイヤは円）
+    const pt = svgPoint(svg, e); if (!pt) return;
+    let id = null, bd = 14;
+    for (const q of TPARTS) {
+      const d = q.id === 'tire' ? Math.max(0, Math.hypot(pt.x - 300, pt.y - 262) - 30)
+        : Math.hypot(Math.max(q.x - pt.x, 0, pt.x - (q.x + q.w)), Math.max(q.y - pt.y, 0, pt.y - (q.y + q.h)));
+      if (d < bd || (d === 0 && bd === 0 && id === null)) { bd = d; id = q.id; }
+    }
+    if (!id) return;
     if (mode === 'find') { if (id === st.ask.id) { st.right++; st.miss = ''; st.sel = id; nextAsk(); } else { st.miss = `それは「${TPARTS.find(q => q.id === id).name}」。`; st.sel = id; } }
     else { st.sel = id; st.seen.add(id); }
     draw();

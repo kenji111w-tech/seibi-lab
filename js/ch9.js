@@ -1,6 +1,6 @@
 // 第9章 タイヤとホイール（車輪脱落を防ぐ）：見てさわる と 練習問題
 // 事実は国土交通省の資料（docs/FACTS.md 第9章）。締め付けトルクの値と締める順序の図は使わない。
-import { STEPS } from './wheel.js?v=2026.12.11-49';
+import { STEPS } from './wheel.js?v=2026.12.11-50';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };

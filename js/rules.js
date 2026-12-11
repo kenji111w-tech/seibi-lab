@@ -1,5 +1,5 @@
 // 第13章 点検と整備のきまり：見てさわる（事実は docs/FACTS.md 第13章）
-import { E } from './mech.js?v=2026.12.11-45';
+import { E } from './mech.js?v=2026.12.11-46';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn ' + cls, text); b.onclick = on; return b; };

@@ -64,7 +64,21 @@ export const LAMPS = [
     action: ['取扱説明書を確認する', '尿素水は必ずメーカー指定のものを使う'],
     where: '尿素水タンクに入れた液（指定外の液）。',
     manual: '「尿素水」',
-    src: '国交省・メーカー4社・全ト協のちらし' }
+    src: '国交省・メーカー4社・全ト協のちらし' },
+  { id: 'air', name: 'エア圧低下の警告', color: 'red', ch: 8,
+    icon: '<rect x="8" y="14" width="26" height="18" rx="9" stroke-width="3" fill="none"/><path d="M14 23h14" stroke-width="3"/><path d="M40 12v18M35 25l5 6 5-6" stroke-width="3" fill="none"/><path d="M8 40h32" stroke-width="3"/>',
+    means: 'ブレーキに使うエア・タンクの空気圧が下がった（エアメーターの針が赤いゾーンに下がり、警報ブザーが鳴る）。ブレーキの効きが悪くなるおそれ。',
+    action: ['走っているときは、安全な場所に止める', '発進前なら、空気圧が圧力計の範囲に上がるまで発進しない', 'ブレーキのペダルを何度もふみ直す（バタ踏み）をしない。空気を使って、さらに圧が下がる', '整備管理者や整備工場に連絡する'],
+    where: 'エア漏れ（エア・タンクや配管の接続部など）、コンプレッサやエアドライヤーの故障。バタ踏みで空気を使いすぎたときにも下がる。',
+    manual: '「警告灯・警報がついたときは」と「エアブレーキ」',
+    src: '国土交通省と大型車メーカー4社の注意喚起（エアブレーキ車のバタ踏み）、国土交通省のリコール届出資料（エア圧力低下の警告）' },
+  { id: 'abs', name: 'ABS警告灯', color: 'amber', ch: 15,
+    icon: '<circle cx="24" cy="24" r="15" stroke-width="3" fill="none"/><path d="M6 12c-4 7-4 17 0 24M42 12c4 7 4 17 0 24" stroke-width="3" fill="none"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="700" stroke="none">ABS</text>',
+    means: 'ABS（急ブレーキのときに車輪がロックするのを防ぐしくみ）の異常。ふつうのブレーキは使えるが、ABSがはたらかないおそれ。エンジンをかけた直後に数秒点いて消えるのは、ふつう。',
+    action: ['ただちに点検を受ける（整備管理者や整備工場に連絡）'],
+    where: 'ABSのしくみ（電子制御装置）の異常。スキャンツールで故障の記録を読んで調べる。',
+    manual: '「警告灯がついたときは」と「ABS」',
+    src: 'ホンダ公開取扱説明書（ABS警告灯。乗用車の例）' }
 ];
 export const lampSvg = (L, size = 48) => `<svg viewBox="0 0 48 48" width="${size}" height="${size}" class="lamp-ic ${L.color}${L.blink ? ' blink' : ''}" aria-hidden="true">${L.icon}</svg>`;
 

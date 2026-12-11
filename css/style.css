@@ -1,3 +1,4 @@
+[hidden] { display:none !important; }
 :root { --ink:#1d2430; --sub:#4a5566; --bg:#eef1f5; --card:#ffffff; --line:#cdd5df; --pri:#1f5fae; --pri-d:#174a88; --ok:#1d8a4c; --ng:#c2382c; --hint:#8a6a00; font-size:18px; }
 html.big { font-size:21px; }
 * { box-sizing:border-box; }
@@ -246,3 +247,14 @@ html.big .seg-b { font-size:.95rem; }
 .sp-road { stroke:#8a7a5a; stroke-width:4; } .sp-hub { fill:#c9d1db; }
 .sp-leaf { fill:none; stroke:#3a4a5c; stroke-width:6; stroke-linecap:round; } .sp-metal { fill:#8a96a3; stroke:#3a4a5c; stroke-width:2; }
 .sp-ubolt { fill:none; stroke:#d08a1e; stroke-width:5; stroke-linecap:round; } .sp-shock { stroke:#1d8a4c; stroke-width:9; stroke-linecap:round; } .sp-shock.bad { stroke:#c2382c; } .sp-oil { fill:#6b4a1f; }
+
+/* 第13章 点検と整備のきまり */
+.cal-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:8px 0; }
+.cal-m { min-height:56px; border:2px solid var(--line); border-radius:10px; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font:inherit; color:inherit; padding:4px 2px; cursor:pointer; }
+.cal-m small { font-size:.72rem; color:var(--sub); min-height:1em; } .cal-m.first { background:#e6ebf2; } .cal-m.on { background:#e3ecf8; border-color:var(--pri); } .cal-m.on small { color:var(--pri); font-weight:700; }
+.cal-m:disabled { cursor:default; opacity:1; }
+.book-sheet { background:#fffdf5; border:2px solid #d8cfb8; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.book-sheet ul { margin:6px 0 0; padding-left:1.3em; min-height:1.5em; } .book-sheet li.empty { list-style:none; margin-left:-1.3em; color:var(--sub); }
+.book-list { display:flex; flex-direction:column; gap:6px; } .book-list .choice.on { border-color:var(--pri); background:#e3ecf8; }
+.mg-box { fill:#f1f4f8; stroke:#5b6b7f; stroke-width:2; } .mg-cab { fill:#1f5fae; } .mg-tire { fill:#2f3338; }
+.mg-need { fill:#fde7d9; stroke:#e0782a; stroke-width:2; } .mg-no { fill:#e5f3ea; stroke:#3aa76d; stroke-width:2; }

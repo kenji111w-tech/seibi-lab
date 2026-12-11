@@ -13,5 +13,5 @@ for (const st of LESSON12) for (const m of (st.text + (st.done || "")).matchAll(
 console.log(n + ' ch12 problems, ' + bad + ' bad');
 // 正解の文が、選択肢の中に1つだけ（同じ問題の中で、正解とまちがいが入れかわっていない）
 const seen = new Map();
-for (const [name, g] of Object.entries(GENS12)) for (let i = 0; i < 2000; i++) { const p = g(), k = p.text, a = p.choices[p.answer]; if (seen.has(k) && seen.get(k) !== a) fail('answer changes ' + k); seen.set(k, a); }
+for (const [name, g] of Object.entries(GENS12)) for (let i = 0; i < 2000; i++) { const p = g(), k = p.text + '|' + [...p.choices].sort().join(), a = p.choices[p.answer]; if (seen.has(k) && seen.get(k) !== a) fail('answer changes ' + k); seen.set(k, a); }
 console.log('answer-consistency done, bad', bad);

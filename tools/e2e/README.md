@@ -1,0 +1,13 @@
+# 画面の通し試験（Playwright）
+
+先に `bash tools/e2e/serve.sh`（http://localhost:8771 で配信）。そのあと：
+
+- `python3 tools/e2e/rev1.py` … 新しい保存で、第1章から確認テストに合格していき、次の章が順に開くか
+- `python3 tools/e2e/rev2.py` … 3/5では開かない・鍵の章は押せない・こわれた保存データ11通りでも開く
+- `python3 tools/e2e/rev3.py big` / `normal` … 文字大きい／ふつうで、全章の画面・見てさわるのランダム押し・練習・テスト結果・図鑑・症状さがしに、はみ出し／undefined／エラーがないか（数分かかる）
+- `python3 tools/e2e/mock3.py` … 模擬テストを3回。同じ問題の重なり・章ごとの表
+- `python3 tools/e2e/road.py` … 整備士への道の画面
+- `python3 tools/e2e/tap44.py [しぼりこみ]` … 押せる所が44px未満のものを出す（ことばのリンクは ::after で44pxあるので除く）
+- `python3 tools/e2e/seibi16.py` … 第16章の見てさわる・確認テスト（章ごとの試験の例）
+
+章の数をふやしたら、rev1.py と rev3.py の `range(1, N+1)` と、保存データの章の配列を直す。画面写真は /tmp に出る。

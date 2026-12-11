@@ -1,11 +1,12 @@
 // 第10章 トラック1台：見てさわる と 練習問題（これまでの章のまとめ）
-import { TPARTS } from './truck.js?v=2026.12.11-42';
+import { TPARTS } from './truck.js?v=2026.12.11-43';
+const LEARNED = TPARTS.filter(p => p.ch <= 10); // 第10章までに学んだ装置だけで問題を作る（かじ取り・ばねは第12章）
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };
 
 export const LESSON10 = [
-  { text: 'これまでの章で学んだ装置が、トラック1台のどこにあるかを見よう。装置をタップして、8つ以上見てみよう。',
+  { text: 'これまでの章で学んだ装置が、トラック1台のどこにあるかを見よう。装置をタップして、8つ以上見てみよう（このあと第12章で学ぶ、かじ取り装置とばねも入っています）。',
     toy: 'truck', goal: (s) => s.seen >= 8,
     done: 'エンジンの力は 変速機 → プロペラシャフト → デフ → 後輪 と後ろへ流れます。燃料・空気・電気・冷却水も、それぞれの通り道でつながっています。' },
   { text: 'こんどは、名前を聞かれた装置をタップしよう。5問正解でクリア。',
@@ -15,7 +16,7 @@ export const LESSON10 = [
 ];
 
 function role() {
-  const P = pick(TPARTS), ws = shuffle(TPARTS.filter(x => x.id !== P.id)).slice(0, 3).map(x => x.name);
+  const P = pick(LEARNED), ws = shuffle(LEARNED.filter(x => x.id !== P.id)).slice(0, 3).map(x => x.name);
   return quiz('role', '装置の名前', `「${P.role.split('。')[0]}。」──この役目の装置は？`, P.name, ws, `${P.name}：${P.role}（くわしくは第${P.ch}章）`);
 }
 const FLOWS = [

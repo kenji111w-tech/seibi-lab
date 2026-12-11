@@ -1,6 +1,6 @@
 // 第10章：トラック1台。自作の大型トラック（キャブの下にエンジンがある形）の横からの絵で、装置の場所と役目を見る。
 // 場所は一般的な例。メーカー・車によってちがう（左右・前後・数も）。
-import { E } from './mech.js?v=2026.12.11-42';
+import { E } from './mech.js?v=2026.12.11-43';
 
 // x,y,w,h：絵の中の場所（例）。ch：くわしく学ぶ章。lamp：関係する警告灯（図鑑のid）
 export const TPARTS = [
@@ -31,7 +31,7 @@ export function truckToy(host, opt = {}) {
   const info = document.createElement('div'); info.className = 'toy-info';
   const ctr = document.createElement('div'); ctr.className = 'toy-ctr';
   wrap.append(svg, info, ctr); host.append(wrap);
-  const nextAsk = () => { const rest = TPARTS.filter(p => p.id !== (st.ask && st.ask.id)); st.ask = rest[Math.random() * rest.length | 0]; };
+  const nextAsk = () => { const rest = TPARTS.filter(p => p.ch <= 10 && p.id !== (st.ask && st.ask.id)); /* 場所当ては、第10章までに学んだ装置だけ */ st.ask = rest[Math.random() * rest.length | 0]; };
   if (mode === 'find') nextAsk();
   function draw() {
     svg.innerHTML = '';

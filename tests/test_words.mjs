@@ -25,3 +25,10 @@ for (const w of WORDS) if (!w[1] || w[1].length < 8) fail('説明が短すぎる
 const grouped = new Set(WORD_GROUPS.flatMap(g => g[1])); const loose = WORDS.filter(w => !grouped.has(w[0])).map(w => w[0]);
 console.log('名前がちがうままつながることば：' + ([...loose2].join('、') || 'なし'));
 console.log(`ことば ${WORDS.length}語、グループ外 ${loose.length}語${loose.length ? '（' + loose.join('・') + '）' : ''}、NG ${bad}`);
+// 章の番号の参照（警告灯・トラックの部品・症状）が、ある章を指しているか。第10章の問題は第10章までの装置だけ
+const N = CHAPTERS.length, refs = [];
+LAMPS.forEach(l => refs.push(['図鑑 ' + l.name, l.ch])); TPARTS.forEach(t => refs.push(['トラック ' + t.name, t.ch])); SYMPTOMS.forEach(s => [].concat(s.ch || []).forEach(c => refs.push(['症状 ' + s.s, c])));
+for (const [w, c] of refs) if (c != null && !(Number.isInteger(c) && c >= 1 && c <= N)) fail(`${w} の章 ${c} がない`);
+const { GENS10 } = await import('../js/ch10.js');
+for (let i = 0; i < 3000; i++) for (const g of Object.values(GENS10)) { const p = g(); for (const t of TPARTS.filter(t => t.ch > 10)) if ((p.text + p.choices.join()).includes(t.name)) { fail('第10章の問題に、まだ学んでいない ' + t.name); break; } }
+console.log(`章の参照 ${refs.length}件を確かめた。NG ${bad}`);

@@ -292,3 +292,7 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 .lt-ans { display:flex; flex-direction:column; gap:6px; margin-top:8px; } .lt-ans .small { margin:0; }
 .bl-case { fill:#2b3440; } .bl-liq { fill:#9fd3ff; } .bl-liq.low { fill:#ffb21e; } .bl-hit { fill:#f1f4f8; } .bl-cell { cursor:pointer; }
 .bl-line { stroke:#c2382c; stroke-width:2; stroke-dasharray:6 4; }
+
+/* 章の中の「つぎはここ」 */
+.step.next { border-color:var(--pri); border-width:3px; background:#eef4fc; }
+.next-tag { display:inline-block; background:var(--pri); color:#fff; font-size:.78rem; font-weight:700; border-radius:999px; padding:2px 10px; margin-bottom:4px; }

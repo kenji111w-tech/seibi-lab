@@ -175,3 +175,10 @@ html.big .seg-b { font-size:.95rem; }
 .v-diff { fill:#ffd45c; stroke:#8a6a00; stroke-width:2.5; } .v-tire { fill:#2b2b2b; } .v-tread { stroke:#8a8a8a; stroke-width:3; }
 .v-tirec { fill:#2b2b2b; stroke:#5d6b7a; stroke-width:4; } .v-tirec + .gear-mark { stroke:#ffcf3f; }
 .v-road { fill:none; stroke:#d8cfb8; stroke-width:60; stroke-linecap:round; }
+/* 第8章 ブレーキ */
+.a-pipe { fill:none; stroke:#c9d1da; stroke-width:8; stroke-linejoin:round; } .a-pipe.on { stroke:#9cc9f0; }
+.a-tank { fill:#fff; stroke:#4a5a6c; stroke-width:3; } .a-gauge { fill:#2b3442; } .a-ok { fill:none; stroke:#5fbf7f; stroke-width:6; } .a-needle { stroke:#ffcf3f; stroke-width:3; stroke-linecap:round; }
+.a-gauge + * {} .a-valve { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .a-valve.on { fill:#e3ecf8; stroke:#1f5fae; }
+.a-chamber { fill:#fff; stroke:#4a5a6c; stroke-width:2.5; } .a-chamber.on { fill:#e3ecf8; stroke:#1f5fae; } .a-rod { stroke:#4a5a6c; stroke-width:5; }
+.a-drum { fill:#c9d3de; stroke:#4a5a6c; stroke-width:3; } .a-drum.on { stroke:#c2382c; stroke-width:5; }
+.s-hill { fill:#d8cfb8; } .s-box { fill:#e6ebf0; stroke:#4a5a6c; stroke-width:2; } .s-cab { fill:#1f5fae; } .s-heat { fill:#ffb21e; } .s-heat.hot { fill:#e0453a; }

@@ -42,5 +42,5 @@ export const SOURCES = [
 ];
 
 // 模擬テスト：各章から何問ずつ出すか（合計30問）
-export const MOCK_PLAN = { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 2, 10: 2, 11: 2 };
+export const MOCK_PLAN = { 1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2 };
 export const MOCK_N = 30, MOCK_PASS = 21;

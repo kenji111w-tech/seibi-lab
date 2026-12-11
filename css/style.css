@@ -258,3 +258,17 @@ html.big .seg-b { font-size:.95rem; }
 .book-list { display:flex; flex-direction:column; gap:6px; } .book-list .choice.on { border-color:var(--pri); background:#e3ecf8; }
 .mg-box { fill:#f1f4f8; stroke:#5b6b7f; stroke-width:2; } .mg-cab { fill:#1f5fae; } .mg-tire { fill:#2f3338; }
 .mg-need { fill:#fde7d9; stroke:#e0782a; stroke-width:2; } .mg-no { fill:#e5f3ea; stroke:#3aa76d; stroke-width:2; }
+
+/* 第14章 道具と測る器具 */
+.tl-card { background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:8px; } .tl-card small { display:block; color:var(--sub); } .tl-card b { font-size:1.05rem; }
+.tl-box { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+.tl-pick { display:flex; flex-direction:column; align-items:center; gap:2px; min-height:96px; padding:6px 2px; background:#f7f3e8; border:2px solid #d8cfb8; border-radius:12px; font:inherit; font-size:.78rem; font-weight:700; color:var(--ink); cursor:pointer; text-align:center; line-height:1.25; }
+.tl-pick.right { border-color:var(--ok); background:#e5f3ea; } .tl-pick.wrong { border-color:var(--ng); background:#fbe9e7; } .tl-pick:disabled { cursor:default; }
+html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { font-size:.85rem; }
+.tl-wood { fill:#b9864a; } .tl-steel { fill:#8a96a3; stroke:#3a4a5c; stroke-width:1.5; } .tl-dark { fill:#3a4a5c; } .tl-face { fill:#fff; stroke:#3a4a5c; stroke-width:2; }
+.tl-needle { stroke:#c2382c; stroke-width:3; stroke-linecap:round; } .tl-tick { stroke:#3a4a5c; stroke-width:1.5; } .tl-blade { fill:#c9d1db; stroke:#3a4a5c; stroke-width:1; }
+.tl-arc { fill:none; stroke:#8a96a3; stroke-width:3; } .tl-screen { fill:#9fd3ff; } .tl-cable { fill:none; stroke:#3a4a5c; stroke-width:3; } .tl-bar { stroke:#8a96a3; stroke-width:7; stroke-linecap:round; }
+.gap-drum { fill:#5b6b7f; } .gap-lining { fill:#8a6a3a; } .gap-blade { fill:#c9d1db; stroke:#1d8a4c; stroke-width:1.5; } .gap-blade.ng { stroke:#c2382c; }
+.gap-blades { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:8px 0; } .gap-b { min-height:44px; padding:0; }
+.gap-b.in { border-style:solid; border-color:var(--ok); background:#e5f3ea; } .gap-b.out { border-style:solid; border-color:var(--ng); background:#fbe9e7; }
+.tl-next { display:flex; width:100%; margin-top:8px; }

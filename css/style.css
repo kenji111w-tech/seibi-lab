@@ -280,3 +280,4 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 .ec-port { fill:#3a4a5c; } .ec-cable { fill:none; stroke:#3a4a5c; stroke-width:4; } .ec-tool { fill:#2b3440; } .ec-screen { fill:#dff1ff; }
 .ec-car { fill:#1f5fae; } .ec-cam { fill:#ffcf3f; stroke:#1f3a5f; stroke-width:2; } .ec-target { fill:#fff; stroke:#c2382c; stroke-width:4; } .ec-target2 { fill:#c2382c; }
 .ec-beam { stroke:#e0782a; stroke-width:3; stroke-dasharray:6 4; } .ec-beam.ok { stroke:#1d8a4c; } .ec-beam-dot { fill:#e0782a; } .ec-beam-dot.ok { fill:#1d8a4c; }
+.step.next-up { background:#1f3a5f; border-color:#1f3a5f; color:#fff; } .step.next-up small { color:#d8e3f0; }

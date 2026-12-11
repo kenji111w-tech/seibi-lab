@@ -1,5 +1,5 @@
 // 第14章 道具と測る器具：見てさわる（道具の絵は自作。使いみちは国土交通省の手引から。docs/FACTS.md 第14章）
-import { E } from './mech.js?v=2026.12.11-44';
+import { E } from './mech.js?v=2026.12.11-45';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 
@@ -96,7 +96,7 @@ export function gapToy(host, opt = {}) {
     const known = lastIn != null && firstOut != null && Math.abs(firstOut - lastIn - 0.1) < 1e-9;
     info.innerHTML = '';
     const p = el('p');
-    if (st.ok) p.textContent = `正解！ すき間はおよそ ${st.gap.toFixed(1)}mm。入る板のうち一番厚いものが、すき間の大きさの目安です。規定の値は、その車の整備書で確かめます。`;
+    if (st.ok) p.textContent = `正解！ すき間はおよそ ${st.gap.toFixed(1)}mm。入る板のうち一番厚いものが、すき間の大きさの目安です。規定の値は、その車の整備要領書で確かめます。`;
     else if (known) {
       p.textContent = `${lastIn.toFixed(1)}mm は入り、${firstOut.toFixed(1)}mm は入りません。すき間はどれくらい？`;
       [lastIn, firstOut].forEach(v => { const b = el('button', 'btn toy-b', `およそ ${v.toFixed(1)}mm`); b.onclick = () => { if (v === lastIn) st.ok = true; else st.wrongAns = true; draw(); }; ansRow.append(b); });

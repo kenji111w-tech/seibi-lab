@@ -1,5 +1,5 @@
 // 第12章 かじ取りとばね：見てさわる（自作の絵。数値は仕組みを見るための例）
-import { E } from './mech.js?v=2026.12.11-51';
+import { E } from './mech.js?v=2026.12.11-52';
 
 const btn = (text, on, cls = '') => { const b = document.createElement('button'); b.className = 'btn toy-b ' + cls; b.textContent = text; b.onclick = on; return b; };
 

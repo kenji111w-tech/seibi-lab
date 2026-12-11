@@ -5,7 +5,7 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };
 
 export const LESSON12 = [
-  { text: 'この章では、2つの装置を学びます。\n・【かじ取り装置】：ハンドルを回して、前のタイヤの向きを変える\n・【緩衝装置】：ばねで、路面からの衝撃をやわらげる\nどちらも、大型トラックでは3か月ごとの定期点検で見る装置です（国土交通省）。', summary: true },
+  { text: 'この章では、2つの装置を学びます。\n・【かじ取り装置】：ハンドルを回して、前のタイヤの向きを変える\n・【緩衝装置】：ばねで、路面からの衝撃をやわらげる\nどちらも、事業用の大型トラックでは3か月ごとの定期点検で見る装置です（国土交通省）。', summary: true },
   { text: 'ハンドルを左右に回して、タイヤの向きが変わるのを見よう。部品をタップすると、名前と役目が出ます。',
     toy: 'steer', opt: { mode: 'turn' }, goal: (s) => s.left && s.right,
     done: 'ハンドル → 【ギヤ・ボックス】 → 【ロッド・アーム類】 → 【ナックル】 と力が伝わり、タイヤの向きが変わります。左右のタイヤは、タイ・ロッドでつながっています。' },

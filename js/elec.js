@@ -1,5 +1,5 @@
 // 第6章：電気（24V＝12Vバッテリー2個の直列、スタータ、オルタネータ、充電警告灯）。SVG・自作の絵
-import { E } from './mech.js?v=2026.12.11-46';
+import { E } from './mech.js?v=2026.12.11-47';
 
 // 2つのバッテリーのつなぎ方：none / series（直列） / parallel（並列）
 export const volts = (how) => how === 'series' ? 24 : how === 'parallel' ? 12 : 12;

@@ -272,3 +272,11 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 .gap-blades { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:8px 0; } .gap-b { min-height:44px; padding:0; }
 .gap-b.in { border-style:solid; border-color:var(--ok); background:#e5f3ea; } .gap-b.out { border-style:solid; border-color:var(--ng); background:#fbe9e7; }
 .tl-next { display:flex; width:100%; margin-top:8px; }
+
+/* 第15章 電子制御装置と診断 */
+.ec-panel { fill:#2b3440; } .ec-meter { fill:#11161d; stroke:#8a96a3; stroke-width:2; } .ec-needle { stroke:#ffcf3f; stroke-width:3; stroke-linecap:round; }
+.ec-lamp { fill:#3a4a5c; } .ec-lamp.on { fill:#e0a020; }
+.ec-part { fill:#e6ebf2; stroke:#5b6b7f; stroke-width:2; } .ec-part.bad { fill:#fde7d9; stroke:#e0782a; stroke-width:3; }
+.ec-port { fill:#3a4a5c; } .ec-cable { fill:none; stroke:#3a4a5c; stroke-width:4; } .ec-tool { fill:#2b3440; } .ec-screen { fill:#dff1ff; }
+.ec-car { fill:#1f5fae; } .ec-cam { fill:#ffcf3f; stroke:#1f3a5f; stroke-width:2; } .ec-target { fill:#fff; stroke:#c2382c; stroke-width:4; } .ec-target2 { fill:#c2382c; }
+.ec-beam { stroke:#e0782a; stroke-width:3; stroke-dasharray:6 4; } .ec-beam.ok { stroke:#1d8a4c; } .ec-beam-dot { fill:#e0782a; } .ec-beam-dot.ok { fill:#1d8a4c; }

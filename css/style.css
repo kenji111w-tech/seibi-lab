@@ -207,3 +207,30 @@ html.big .seg-b { font-size:.95rem; }
 .chk-area { margin:0; color:var(--sub); font-size:.85rem; } .chk-item { margin:2px 0; font-weight:700; font-size:1.1rem; } .chk-state { margin:6px 0 0; padding:10px 12px; background:#f7f3e8; border-radius:10px; }
 .sym { background:#fff; border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; } .sym p { margin:4px 0; }
 .sym .btn.toy-b { margin:6px 6px 0 0; min-height:44px; }
+
+/* 整備士への道 */
+.road-src { background:var(--card); border:2px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:14px; font-size:.85rem; color:var(--sub); }
+.road-src ul { margin:6px 0 0; padding-left:1.2em; } .road-src li { margin:3px 0; }
+.road-kind { position:relative; background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 14px 12px 64px; margin:0 0 10px; }
+.road-lv { position:absolute; left:12px; top:12px; width:42px; text-align:center; background:#1f3a5f; color:#fff; border-radius:8px; padding:4px 0; font-weight:700; font-size:.85rem; }
+.road-old { display:flex; flex-direction:column; gap:2px; color:var(--sub); font-size:.92rem; }
+.road-arrow { color:#1f3a5f; font-weight:700; margin:2px 0; }
+.road-new b { display:block; color:#1f3a5f; } .road-new small { color:var(--sub); }
+.road-h { font-size:1.15rem; margin:12px 0 8px; }
+.road-part { background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 14px; margin:0 0 10px; }
+.road-part ol { margin:6px 0; padding-left:1.4em; } .road-part li { margin:3px 0; } .road-part .small { margin:4px 0 0; }
+.road-try { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:12px 14px; margin:0 0 10px; }
+.road-try p { margin:0 0 6px; }
+.road-val { display:block; font-size:1.3rem; margin-bottom:6px; }
+.road-bar { position:relative; height:18px; background:#e6ebf2; border-radius:9px; overflow:visible; }
+.road-fill { height:100%; border-radius:9px; transition:width .15s; } .road-fill.ok { background:#3aa76d; } .road-fill.ng { background:#e0a84a; }
+.road-line { position:absolute; top:-5px; bottom:-5px; width:3px; margin-left:-1.5px; background:#c0392b; }
+.road-range { width:100%; height:44px; margin:6px 0 0; accent-color:#1f3a5f; }
+.road-msg { font-weight:700; margin:4px 0 0 !important; }
+.road-path { list-style:none; counter-reset:rp; padding:0; margin:0 0 10px; }
+.road-path li { counter-increment:rp; position:relative; background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 14px 12px 56px; margin:0 0 10px; }
+.road-path li::before { content:counter(rp); position:absolute; left:14px; top:12px; width:30px; height:30px; border-radius:50%; background:#1f3a5f; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.road-path li p { margin:4px 0 0; font-size:.92rem; }
+.mock-ch { background:#fff; border:2px solid var(--line); border-radius:14px; padding:6px 14px; margin:12px 0; }
+.mock-row { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+.mock-row:last-child { border-bottom:0; } .mock-row.ng b { color:var(--ng); }

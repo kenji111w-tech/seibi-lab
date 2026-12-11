@@ -1,32 +1,33 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-37';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-37';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-37';
-import { engineToy } from './engine.js?v=2026.12.11-37';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-37';
-import { fuelToy } from './fuel.js?v=2026.12.11-37';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-37';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-37';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-37';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-37';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-37';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-37';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-37';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-37';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-37';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-37';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-37';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-37';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-37';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-37';
-import { truckToy } from './truck.js?v=2026.12.11-37';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-37';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-37';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-38';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-38';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-38';
+import { engineToy } from './engine.js?v=2026.12.11-38';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-38';
+import { fuelToy } from './fuel.js?v=2026.12.11-38';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-38';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-38';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-38';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-38';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-38';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-38';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-38';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-38';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-38';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-38';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-38';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-38';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-38';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-38';
+import { truckToy } from './truck.js?v=2026.12.11-38';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-38';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-38';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-38';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-37';
+const APP_VERSION = '2026.12.11-38';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -37,6 +38,7 @@ function load() {
   let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   s = obj(s); s.chap = obj(s.chap); s.big = s.big === true;
   for (const k in s.chap) { const c = s.chap[k] = obj(s.chap[k]); c.lesson = c.lesson === true; c.passed = c.passed === true; c.solved = Math.max(0, Math.floor(Number(c.solved)) || 0); c.best = Math.max(0, Math.floor(Number(c.best)) || 0); }
+  s.mock = obj(s.mock); s.mock.best = Math.min(MOCK_N, Math.max(0, Math.floor(Number(s.mock.best)) || 0)); s.mock.tries = Math.max(0, Math.floor(Number(s.mock.tries)) || 0);
   return s;
 }
 let save = load();
@@ -77,9 +79,9 @@ function todoRich(t) {
   });
   return frag;
 }
-function overlay(content) {
-  const ov = h('div', { cls: 'overlay', on: { click: (e) => { if (e.target === ov) ov.remove(); } } }, h('div', { cls: 'pop', role: 'dialog' }, content, h('button', { cls: 'btn', on: { click: () => ov.remove() } }, '閉じる')));
-  document.body.append(ov); ov.querySelector('.pop .btn').focus();
+function overlay(content, closeLabel) {
+  const ov = h('div', { cls: 'overlay', on: { click: (e) => { if (e.target === ov) ov.remove(); } } }, h('div', { cls: 'pop', role: 'dialog' }, content, h('button', { cls: 'btn', on: { click: () => ov.remove() } }, closeLabel || '閉じる')));
+  document.body.append(ov); ov.querySelector('.pop > .btn:last-child').focus();
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.overlay').forEach(o => o.remove()); });
 function wordPop(w) { overlay([h('h3', {}, w[0]), h('p', {}, w[1])]); }
@@ -126,7 +128,7 @@ function map() {
   screen('章の地図', title, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。'), list,
     h('button', { cls: 'step', on: { click: lamps } }, h('b', {}, '🚨 警告灯の図鑑'), h('small', {}, '意味・対処法・どこが悪そうか・取扱説明書のどこを見るか')),
     h('button', { cls: 'step', on: { click: () => search(map) } }, h('b', {}, '🔍 症状からさがす'), h('small', {}, '困っていることから、見る所と対処を調べる')),
-    h('p', { cls: 'small' }, 'このあと作るもの：整備士への道（試験の形の練習）。'));
+    h('button', { cls: 'step', on: { click: road } }, h('b', {}, '🎓 整備士への道'), h('small', {}, '新しい資格の分け方・試験のしくみ・模擬テスト（30問）')));
 }
 function chapter(n) {
   const C = CHAPTERS[n - 1], c = cs(n);
@@ -287,5 +289,87 @@ function words() {
   draw();
 }
 
-window.__dbg = { lesson, chapter, practice, test, map, words, lamps, lampPractice, search, GENS, LESSONS };
+
+// ---------- 整備士への道 ----------
+function road() {
+  const m = save.mock;
+  screen('🎓 整備士への道', map,
+    h('p', { cls: 'guide' }, `整備士の資格は、令和9年1月1日から分け方が変わります。国の資料で確かめた内容だけをのせています（${CHECKED}に確認）。受ける前に、国土交通省や整備振興会の最新の案内で確かめてください。`),
+    h('button', { cls: 'step', on: { click: roadKinds } }, h('b', {}, '① 新しい資格の分け方'), h('small', {}, '今までの資格が、どの資格になるか')),
+    h('button', { cls: 'step', on: { click: () => roadExam(3) } }, h('b', {}, '② 試験のしくみ（三級・二級）'), h('small', {}, '学科と実技の分野、合格の基準')),
+    h('button', { cls: 'step', on: { click: roadPath } }, h('b', {}, '③ 資格を取るまでの道のり'), h('small', {}, '実務経験 → 学科 → 実技')),
+    h('button', { cls: 'step' + (m.best >= MOCK_PASS ? ' done' : ''), on: { click: mock } }, h('b', {}, `④ 模擬テスト（${MOCK_N}問）`),
+      h('small', {}, m.tries ? `最高 ${m.best}/${MOCK_N}（${MOCK_PASS}問以上で合格の目安）` : `第1〜11章の問題から出ます。${MOCK_PASS}問以上で合格の目安`)),
+    h('div', { cls: 'road-src' }, h('b', {}, '出典'), h('ul', {}, SOURCES.map(x => h('li', {}, x)))));
+}
+function roadKinds() {
+  screen('新しい資格の分け方', road,
+    h('p', { cls: 'guide' }, '令和9年1月1日から、今までの資格が次のようにまとまります。新しい規則での試験は、早くて令和9年3月から（一級は令和10年3月から）です。'),
+    ...KINDS.map(k => h('div', { cls: 'road-kind' }, h('span', { cls: 'road-lv' }, k.lv),
+      h('div', { cls: 'road-old' }, k.old.map(o => h('span', {}, o))), h('div', { cls: 'road-arrow', 'aria-hidden': 'true' }, '↓'),
+      h('div', { cls: 'road-new' }, h('b', {}, k.now), k.note ? h('small', {}, k.note) : null))),
+    h('p', { cls: 'small' }, 'ディーゼル車の二級は、今までの「二級ジーゼル自動車整備士」が「二級自動車整備士（総合）」にまとまります。'),
+    h('div', { cls: 'actions' }, h('button', { cls: 'btn primary', on: { click: () => roadExam(3) } }, '試験のしくみへ')));
+}
+function roadExam(lv) {
+  const X = EXAMS[lv], G = X.gaku;
+  const tabs = h('div', { cls: 'toy-btns' }, [3, 2].map(v => h('button', { cls: 'btn toy-b' + (v === lv ? ' on' : ''), 'aria-pressed': v === lv ? 'true' : 'false', on: { click: () => roadExam(v) } }, v === 3 ? '三級（総合）' : '二級（総合）')));
+  const part = (title, P) => h('div', { cls: 'road-part' }, h('b', {}, title), h('ol', {}, P.areas.map(a => h('li', {}, a))),
+    h('p', { cls: 'small' }, `合格：${P.full}点満点中${P.pass}点以上` + (P.each ? '。さらに、それぞれの分野の配点の40％以上が必要。' : '。')));
+  // 合格ラインを動かして見る
+  const val = h('b', { cls: 'road-val' }), bar = h('div', { cls: 'road-bar' }), fill = h('div', { cls: 'road-fill' }), line = h('div', { cls: 'road-line' });
+  bar.append(fill, line); line.style.left = (G.pass / G.full * 100) + '%';
+  const msg = h('p', { cls: 'road-msg', 'aria-live': 'polite' });
+  const range = h('input', { type: 'range', min: 0, max: G.full, step: 1, value: G.pass - 1, cls: 'road-range', 'aria-label': '学科の点数' });
+  const draw = () => {
+    const v = Number(range.value), ok = v >= G.pass;
+    val.textContent = `${v}点 / ${G.full}点`; fill.style.width = (v / G.full * 100) + '%'; fill.className = 'road-fill ' + (ok ? 'ok' : 'ng');
+    msg.textContent = ok ? `合格ライン（${G.pass}点）以上です。` + (G.each ? 'ただし二級は、分野ごとに配点の40％以上も必要です。' : '') : `合格ライン（${G.pass}点）まで、あと${G.pass - v}点。`;
+  };
+  range.addEventListener('input', draw); draw();
+  screen('試験のしくみ', road, tabs, h('h2', { cls: 'road-h' }, X.name),
+    part('学科試験の分野', G),
+    h('div', { cls: 'road-try' }, h('p', {}, '学科の点数を動かして、合格ライン（赤い線）を見てみよう。'), val, bar, range, msg),
+    part('実技試験の分野', X.jitsu),
+    h('p', { cls: 'small' }, '問題の数・1問の点数・試験時間は、確かめた資料に書いていないので、ここにはのせていません。このアプリで多く扱っているのは「エンジン等」「シャシ」にあたる仕組みです。整備機器等・法規' + (lv === 2 ? '・電子制御装置' : '') + 'は、あまり扱っていません。'),
+    h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: road } }, 'もどる'), h('button', { cls: 'btn primary', on: { click: roadPath } }, '道のりへ')));
+}
+function roadPath() {
+  screen('資格を取るまでの道のり', road,
+    h('ol', { cls: 'road-path' }, PATH.map(x => h('li', {}, h('b', {}, x.t), h('p', {}, x.d)))),
+    h('p', { cls: 'small' }, 'くわしい受験の条件や日程は、国土交通省（各地の運輸局）や、各都道府県の自動車整備振興会の案内で確かめてください。'),
+    h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: road } }, 'もどる'), h('button', { cls: 'btn primary', on: { click: mock } }, '模擬テストへ')));
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function mock() {
+  const plan = [];
+  for (const n in MOCK_PLAN) shuffle(TEST[n].slice()).slice(0, MOCK_PLAN[n]).forEach(name => plan.push([Number(n), name]));
+  const rec = [];
+  const one = (k) => {
+    const [n, name] = plan[k], prob = GENS[n][name]();
+    screen(`模擬テスト ${k + 1}/${plan.length}`, () => k === 0 ? road() : overlay([h('h3', {}, '模擬テストをやめますか？'), h('p', {}, 'ここまでの答えは消えます。'), h('button', { cls: 'btn primary', on: { click: road } }, 'やめる')], 'つづける'),
+      h('p', { cls: 'counter' }, `第${n}章から`), ...problemView(prob, {
+        nextLabel: k < plan.length - 1 ? 'つぎの問題' : '結果を見る', onNext: () => k < plan.length - 1 ? one(k + 1) : result(),
+        onResult: (ok) => rec.push({ ok, prob, n })
+      }));
+  };
+  const result = () => {
+    const score = rec.filter(r => r.ok).length, pass = score >= MOCK_PASS;
+    save.mock.tries++; save.mock.best = Math.max(save.mock.best, score); store();
+    const byCh = {}; rec.forEach(r => { const b = byCh[r.n] = byCh[r.n] || [0, 0]; b[1]++; if (r.ok) b[0]++; });
+    const weak = Object.keys(byCh).map(Number).filter(n => byCh[n][0] < byCh[n][1]);
+    screen('模擬テストの結果', road,
+      h('div', { cls: 'result ' + (pass ? 'ok' : 'ng') }, h('p', { cls: 'score' }, `${score} / ${plan.length}`),
+        h('p', {}, pass ? `合格の目安（${MOCK_PASS}問）をこえました！` : `合格の目安は${MOCK_PASS}問。あと${MOCK_PASS - score}問。`),
+        h('p', { cls: 'small' }, '1問1点として数えています。本番の問題ではなく、このアプリの問題です。')),
+      h('div', { cls: 'mock-ch' }, Object.keys(byCh).map(n => h('div', { cls: 'mock-row' + (byCh[n][0] < byCh[n][1] ? ' ng' : '') }, h('span', {}, `第${n}章 ${CHAPTERS[n - 1].title}`), h('b', {}, `${byCh[n][0]}/${byCh[n][1]}`)))),
+      weak.length ? h('p', { cls: 'small' }, 'まちがえた章（赤）を練習しよう。ふりかえり：') : null,
+      ...rec.map((r, i) => r.ok ? null : h('div', { cls: 'review-q ng' }, h('b', {}, `${i + 1}. ×　第${r.n}章 ${r.prob.title}`), h('p', { cls: 'small' }, r.prob.text), h('p', { cls: 'small' }, '答え：' + r.prob.choices[r.prob.answer] + '。' + r.prob.explain),
+        isOpen(r.n) ? h('button', { cls: 'btn toy-b', on: { click: () => practice(r.n, 0, null) } }, `第${r.n}章の練習へ`) : null)),
+      h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: mock } }, 'もう一度'), h('button', { cls: 'btn primary', on: { click: road } }, 'もどる')));
+  };
+  one(0);
+}
+
+window.__dbg = { road, roadKinds, roadExam, roadPath, mock, lesson, chapter, practice, test, map, words, lamps, lampPractice, search, GENS, LESSONS };
 title();

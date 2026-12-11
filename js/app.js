@@ -1,41 +1,41 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-55';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-55';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-55';
-import { engineToy } from './engine.js?v=2026.12.11-55';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-55';
-import { fuelToy } from './fuel.js?v=2026.12.11-55';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-55';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-55';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-55';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-55';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-55';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-55';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-55';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-55';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-55';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-55';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-55';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-55';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-55';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-55';
-import { truckToy } from './truck.js?v=2026.12.11-55';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-55';
-import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-55';
-import { steerToy, springToy } from './steer.js?v=2026.12.11-55';
-import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-55';
-import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-55';
-import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-55';
-import { toolToy, gapToy } from './tools14.js?v=2026.12.11-55';
-import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-55';
-import { scanToy, aimToy } from './ecu.js?v=2026.12.11-55';
-import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-55';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-55';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-56';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-56';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-56';
+import { engineToy } from './engine.js?v=2026.12.11-56';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-56';
+import { fuelToy } from './fuel.js?v=2026.12.11-56';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-56';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-56';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-56';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-56';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-56';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-56';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-56';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-56';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-56';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-56';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-56';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-56';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-56';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-56';
+import { truckToy } from './truck.js?v=2026.12.11-56';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-56';
+import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-56';
+import { steerToy, springToy } from './steer.js?v=2026.12.11-56';
+import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-56';
+import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-56';
+import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-56';
+import { toolToy, gapToy } from './tools14.js?v=2026.12.11-56';
+import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-56';
+import { scanToy, aimToy } from './ecu.js?v=2026.12.11-56';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-56';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-56';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-55';
+const APP_VERSION = '2026.12.11-56';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11, 12: LESSON12, 13: LESSON13, 14: LESSON14, 15: LESSON15 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11, 12: GENS12, 13: GENS13, 14: GENS14, 15: GENS15 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11, 12: PRACTICE12, 13: PRACTICE13, 14: PRACTICE14, 15: PRACTICE15 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11, 12: TEST12, 13: TEST13, 14: TEST14, 15: TEST15 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -46,6 +46,8 @@ function load() {
   let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   s = obj(s); s.chap = obj(s.chap); s.big = s.big === true;
   for (const k in s.chap) { const c = s.chap[k] = obj(s.chap[k]); c.lesson = c.lesson === true; c.passed = c.passed === true; c.solved = Math.max(0, Math.floor(Number(c.solved)) || 0); c.best = Math.max(0, Math.floor(Number(c.best)) || 0); }
+  s.rev = obj(s.rev); // 苦手の復習：'章:問題の種類' → { a: 最近5回の結果（1正解 0まちがい、左が新しい）, t: 表示名 }
+  for (const k of Object.keys(s.rev)) { const v = obj(s.rev[k]); if (!/^\d+:[A-Za-z0-9_]+$/.test(k) || !Array.isArray(v.a)) { delete s.rev[k]; continue; } v.a = v.a.filter(x => x === 0 || x === 1).slice(0, 5); v.t = typeof v.t === 'string' ? v.t.slice(0, 40) : ''; s.rev[k] = v; }
   s.mock = obj(s.mock); s.mock.best = Math.min(MOCK_N, Math.max(0, Math.floor(Number(s.mock.best)) || 0)); s.mock.tries = Math.max(0, Math.floor(Number(s.mock.tries)) || 0);
   return s;
 }
@@ -136,9 +138,10 @@ function map() {
   const nx = CHAPTERS.find(C => isOpen(C.no) && !cs(C.no).passed);
   const nextCard = nx ? h('button', { cls: 'step next-up', on: { click: () => chapter(nx.no) } }, h('b', {}, `▶ つづき：第${nx.no}章 ${nx.title}`), h('small', {}, cs(nx.no).lesson ? '練習と確認テストへ' : '見てさわるから始めよう'))
     : h('button', { cls: 'step next-up', on: { click: road } }, h('b', {}, '🎓 全部の章に合格！'), h('small', {}, '整備士への道の模擬テストで、力だめししよう'));
-  screen('章の地図', title, nextCard, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。図鑑・症状さがし・整備士への道は、いちばん下にあります。'), list,
+  screen('章の地図', title, nextCard, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。図鑑・症状さがし・苦手の復習・整備士への道は、いちばん下にあります。'), list,
     h('button', { cls: 'step', on: { click: lamps } }, h('b', {}, '🚨 警告灯の図鑑'), h('small', {}, '意味・対処法・どこが悪そうか・取扱説明書のどこを見るか')),
     h('button', { cls: 'step', on: { click: () => search(map) } }, h('b', {}, '🔍 症状からさがす'), h('small', {}, '困っていることから、見る所と対処を調べる')),
+    h('button', { cls: 'step', on: { click: reviewScreen } }, h('b', {}, '🔁 苦手の復習'), h('small', {}, weakTopics().length ? `最近まちがえた問題の種類が ${weakTopics().length} つあります` : '練習やテストでまちがえた問題が、ここにたまります')),
     h('button', { cls: 'step', on: { click: road } }, h('b', {}, '🎓 整備士への道'), h('small', {}, '新しい資格の分け方・試験のしくみ・模擬テスト（30問）')));
 }
 function chapter(n) {
@@ -210,7 +213,7 @@ function practice(n, i, last) {
   const counter = h('p', { cls: 'counter' }, `正解した数：${cs(n).solved}`);
   screen(`第${n}章 練習`, () => chapter(n), counter, ...problemView(prob, {
     nextLabel: 'つぎの問題', onNext: () => practice(n, i + 1, prob),
-    onResult: (ok) => { if (!ok) return; cs(n).solved++; store(); counter.textContent = `正解した数：${cs(n).solved}`; }
+    onResult: (ok) => { record(n, PRACTICE[n][i % PRACTICE[n].length], ok, prob.title); if (!ok) return; cs(n).solved++; store(); counter.textContent = `正解した数：${cs(n).solved}`; }
   }));
 }
 
@@ -221,7 +224,7 @@ function test(n) {
     const prob = GENS[n][names[k]]();
     screen(`第${n}章 確認テスト ${k + 1}/${names.length}`, () => chapter(n), ...problemView(prob, {
       nextLabel: k < names.length - 1 ? 'つぎの問題' : '結果を見る', onNext: () => k < names.length - 1 ? one(k + 1) : result(),
-      onResult: (ok) => rec.push({ ok, prob })
+      onResult: (ok) => { rec.push({ ok, prob }); record(n, names[k], ok, prob.title); }
     }));
   };
   const result = () => {
@@ -365,7 +368,7 @@ function mock() {
     screen(`模擬テスト ${k + 1}/${plan.length}`, () => k === 0 ? road() : overlay([h('h3', {}, '模擬テストをやめますか？'), h('p', {}, 'ここまでの答えは消えます。'), h('button', { cls: 'btn primary', on: { click: road } }, 'やめる')], 'つづける'),
       h('p', { cls: 'counter' }, `第${n}章から`), ...problemView(prob, {
         nextLabel: k < plan.length - 1 ? 'つぎの問題' : '結果を見る', onNext: () => k < plan.length - 1 ? one(k + 1) : result(),
-        onResult: (ok) => rec.push({ ok, prob, n })
+        onResult: (ok) => { rec.push({ ok, prob, n }); record(n, name, ok, prob.title); }
       }));
   };
   const result = () => {
@@ -386,5 +389,36 @@ function mock() {
   one(0);
 }
 
-window.__dbg = { road, roadKinds, roadExam, roadPath, mock, lesson, chapter, practice, test, map, words, lamps, lampPractice, search, GENS, LESSONS };
+// ---------- 🔁 苦手の復習 ----------
+function record(n, name, ok, title) {
+  const k = n + ':' + name, v = save.rev[k] = save.rev[k] || { a: [], t: '' };
+  v.a.unshift(ok ? 1 : 0); v.a.length = Math.min(v.a.length, 5); if (title) v.t = title; store();
+}
+// 苦手＝最近5回のうちまちがいがあり、正解率が8割未満。まちがいの多い順
+function weakTopics() {
+  return Object.entries(save.rev).map(([k, v]) => { const [n, name] = k.split(':'); return { k, n: Number(n), name, v }; })
+    .filter(w => GENS[w.n] && GENS[w.n][w.name] && w.v.a.includes(0) && w.v.a.reduce((x, y) => x + y, 0) / w.v.a.length < 0.8)
+    .map(w => Object.assign(w, { ng: w.v.a.filter(x => !x).length })).sort((x, y) => y.ng - x.ng || x.n - y.n);
+}
+function reviewScreen() {
+  const W = weakTopics();
+  screen('🔁 苦手の復習', map, h('p', { cls: 'guide' }, '練習・確認テスト・模擬テストで、最近まちがえた問題の種類をまとめて練習します。続けて正解すると（最近5回の正解が8割になると）、ここから消えます。'),
+    ...(W.length ? [
+      h('button', { cls: 'step', on: { click: () => reviewPractice(W.flatMap(w => Array(w.ng).fill(w)), null) } }, h('b', {}, `苦手な${W.length}種類をまぜて練習`), h('small', {}, 'まちがいの多いものほど、よく出ます')),
+      h('p', { cls: 'small' }, '問題の種類ごと（最近の結果：○正解 ×まちがい、左が新しい）'),
+      h('div', { cls: 'chapters' }, W.map(w => h('button', { cls: 'chap', on: { click: () => reviewPractice([w], null) } },
+        h('span', { cls: 'chap-no' }, String(w.n)), h('span', { cls: 'chap-t' }, h('b', {}, w.v.t || `第${w.n}章`), h('small', {}, `第${w.n}章 ${CHAPTERS[w.n - 1].title}`)), h('span', { cls: 'badge' }, w.v.a.map(x => x ? '○' : '×').join('')))))]
+      : [h('div', { cls: 'result ok' }, h('p', {}, 'いま、苦手な問題はありません。'), h('p', { cls: 'small' }, '練習やテストでまちがえると、ここに出ます。'))]));
+}
+function reviewPractice(pool, last) {
+  const w = pool[Math.floor(Math.random() * pool.length)];
+  let prob = GENS[w.n][w.name]();
+  for (let t = 0; t < 20 && last && sig(prob) === sig(last); t++) prob = GENS[w.n][w.name]();
+  screen('🔁 苦手の復習', reviewScreen, h('p', { cls: 'counter' }, `第${w.n}章 ${CHAPTERS[w.n - 1].title}から`), ...problemView(prob, {
+    nextLabel: 'つぎの問題', onNext: () => reviewPractice(pool, prob),
+    onResult: (ok) => record(w.n, w.name, ok, prob.title)
+  }));
+}
+
+window.__dbg = { reviewScreen, road, roadKinds, roadExam, roadPath, mock, lesson, chapter, practice, test, map, words, lamps, lampPractice, search, GENS, LESSONS };
 title();

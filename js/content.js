@@ -9,7 +9,7 @@ export const CHAPTERS = [
   { no: 7, title: '力を伝える', sub: 'クラッチ・変速機・プロペラシャフト・デフ', ready: true },
   { no: 8, title: '止まる', sub: 'エアブレーキ・補助ブレーキ', ready: true },
   { no: 9, title: 'タイヤとホイール', sub: '車輪脱落を防ぐ・ホイールナット・日常点検', ready: true },
-  { no: 10, title: 'トラック1台', sub: 'どの装置がどこにあるか' },
+  { no: 10, title: 'トラック1台', sub: 'どの装置がどこにあるか・通り道のまとめ', ready: true },
   { no: 11, title: '日常点検と故障さがし', sub: '症状から原因をしぼる' }
 ];
 

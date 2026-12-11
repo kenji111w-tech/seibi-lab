@@ -1,5 +1,5 @@
 // 第14章 道具と測る器具：見てさわる（道具の絵は自作。使いみちは国土交通省の手引から。docs/FACTS.md 第14章）
-import { E } from './mech.js?v=2026.12.11-47';
+import { E } from './mech.js?v=2026.12.11-48';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 

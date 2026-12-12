@@ -1,6 +1,6 @@
 // 第14章 道具と測る器具（整備機器等の入口）：見てさわる と 練習問題
 // 道具の使いみちは国土交通省「自動車の点検及び整備に関する手引」（docs/FACTS.md 第14章）。
-import { TOOLS, TASKS } from './tools14.js?v=2026.12.11-63';
+import { TOOLS, TASKS } from './tools14.js?v=2026.12.11-64';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };

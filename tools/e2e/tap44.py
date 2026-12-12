@@ -7,7 +7,7 @@ return out;}"""
 res=collections.Counter()
 with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(viewport={'width':360,'height':740})
-    pg.goto('http://localhost:8771/'); pg.evaluate("localStorage.setItem('seibi-lab-v1',JSON.stringify({chap:Object.fromEntries([...Array(15)].map((_,i)=>[i+1,{passed:true}]))}))"); pg.goto('http://localhost:8771/'); pg.wait_for_timeout(300)
+    pg.goto('http://localhost:8771/'); pg.evaluate("localStorage.setItem('seibi-lab-v1',JSON.stringify({chap:Object.fromEntries([...Array(17)].map((_,i)=>[i+1,{passed:true}]))}))"); pg.goto('http://localhost:8771/'); pg.wait_for_timeout(300)
     def scan(where):
         for x in pg.evaluate(SMALL): res[(x.rsplit('|',1)[0], where.split(' ')[0])]+=1
     scan('title'); 
@@ -15,7 +15,7 @@ with sync_playwright() as p:
     for s in ['map()','words()','lamps()','lampPractice()','search()','road()','roadKinds()','roadExam(3)','roadPath()','mock()']:
         pg.evaluate(D+s); pg.wait_for_timeout(80); scan(s)
     nL=pg.evaluate("Object.fromEntries(Object.entries(window.__dbg.LESSONS).map(([k,v])=>[k,v.length]))")
-    for n in range(1,16):
+    for n in range(1,18):
         pg.evaluate(f"{D}chapter({n})"); scan(f'ch{n}')
         for i in range(nL[str(n)]):
             pg.evaluate(f"{D}lesson({n},{i})"); pg.wait_for_timeout(80); scan(f'L{n}-{i}')

@@ -1,5 +1,5 @@
 // 第16章 灯火とバッテリの日常点検：見てさわる（自作の絵。色は保安基準の細目告示、点検のしかたは国土交通省の手引。docs/FACTS.md 第16章）
-import { E } from './mech.js?v=2026.12.11-69';
+import { E } from './mech.js?v=2026.12.11-70';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };
@@ -53,7 +53,7 @@ export function lightToy(host, opt = {}) {
     info.innerHTML = '';
     const p = el('p');
     if (st.ok) p.textContent = `正解！「${LIGHTS.find(L => L.id === broken).name}」が点きませんでした。日常点検では、エンジン・スイッチを入れて、灯火の点灯具合や方向指示器の点滅具合を見ます。点かないときは、直してから運行します。`;
-    else p.textContent = st.miss || (st.tried.size < 3 ? '日常点検です。ボタンで灯火を点けて、1つだけ点かない灯をさがそう（後ろの灯は、だれかに見てもらうか、映りこみで確かめます）。' : '点かない灯は、どれかな。下から答えよう。');
+    else p.textContent = st.miss || (st.tried.size < 3 ? '日常点検です。ボタンで灯火を点けて、1つだけ点かない灯をさがそう（後ろの灯は、ひとりでは見えにくいので、だれかに見てもらうなどして確かめます）。' : '点かない灯は、どれかな。下から答えよう。');
     info.append(p);
     ans.innerHTML = '';
     if (!st.ok && st.tried.size >= 1) {

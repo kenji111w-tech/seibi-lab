@@ -1,6 +1,6 @@
 // 第4章：冷却（ウォーターポンプ・サーモスタット・ラジエータ・水温計）と潤滑（オイルパン・ポンプ・フィルタ・油圧警告灯）
 // 温度や圧力の数字は車によってちがうので使わない。水温計は C（冷たい）〜 H（熱い）で表す。
-import { E } from './mech.js?v=2026.12.11-69';
+import { E } from './mech.js?v=2026.12.11-70';
 
 export function coolToy(host, opt = {}) {
   const st = { run: false, temp: 0, open: false, opened: false, low: !!opt.low, lamp: false, lampSeen: false, t: null };

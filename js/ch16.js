@@ -1,6 +1,6 @@
 // 第16章 灯火とバッテリの日常点検：見てさわる と 練習問題
 // 色は保安基準の細目告示、点検のしかたは国土交通省の手引（docs/FACTS.md 第16章）。尾灯の色は確かめていないので出さない。
-import { LIGHTS } from './lights16.js?v=2026.12.11-69';
+import { LIGHTS } from './lights16.js?v=2026.12.11-70';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };

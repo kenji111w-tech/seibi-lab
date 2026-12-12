@@ -1,6 +1,6 @@
 // 第9章：ホイール・ナット（作業の手順、マーキングでゆるみを見つける）とタイヤの日常点検。SVG・自作の絵
 // 締め付けトルクの値は車ごとにちがうので使わない（「規定トルク」）。締め付けの順序の図も使わない。
-import { E, svgPoint } from './mech.js?v=2026.12.11-69';
+import { E, svgPoint } from './mech.js?v=2026.12.11-70';
 
 export const STEPS = ['清掃する（さび・ゴミ）', '潤滑剤を薄くぬる', '規定トルクで締める', '50〜100km 走る', '規定トルクで増し締め'];
 
@@ -63,7 +63,7 @@ export function markToy(host, opt = {}) {
     if (st.found) { const a = (st.bad / n) * Math.PI * 2 - Math.PI / 2; E('circle', { cx: 180 + 60 * Math.cos(a), cy: 120 + 60 * Math.sin(a), r: 21, class: 'w-found' }, svg); }
     info.innerHTML = '';
     const p = document.createElement('p');
-    p.textContent = st.found ? 'これです！ 線がずれているのは、ナットが回った（ゆるんだ）印です。そのまま走らず、整備管理者や整備工場に知らせて対処します（ボルトやナットのいたみがひどいときは交換）。'
+    p.textContent = st.found ? 'これです！ 線がずれているのは、ナットが回った（ゆるんだ）印です。そのまま走らず、整備管理者や整備工場に知らせて対処します（劣化がひどいボルトやナットは交換）。'
       : st.miss ? 'そのナットの線は、まっすぐつながっています。ほかを見よう。' : '赤い線（マーキング）が、ナットとホイールでずれているナットを、タップしよう。';
     info.append(p);
     if (opt.onChange) opt.onChange({ found: st.found });

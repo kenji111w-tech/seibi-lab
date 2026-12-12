@@ -1,5 +1,5 @@
 // 第17章 運転席とエンジンルームの日常点検：見てさわる（自作の絵。点検のしかたは国土交通省「忘れないで！クルマの点検・整備」。docs/FACTS.md 第17章）
-import { E } from './mech.js?v=2026.12.11-82';
+import { E } from './mech.js?v=2026.12.11-83';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };
@@ -47,7 +47,8 @@ export function washToy(host, opt = {}) {
     const p = el('p');
     p.textContent = st.ok ? `正解！ ${WASH_CASES[kind].name}。${{ ok: '日常点検は「よい」です。', clog: 'ノズルがつまると液が出ず、雨や夜に前が見えなくなるおそれがあります。直してから運行します。', worn: 'ブレードのゴムは消耗品です。拭き残しが出たら交換します。', empty: '液が空のままウォッシャのスイッチを入れると、ポンプがこわれることがあります。液を足します。' }[kind]}`
       : st.miss ? st.miss
-      : st.warned ? 'タンクの液がほとんどないのに、ウォッシャを出そうとしました。空のままスイッチを入れると、ポンプがこわれることがあります。先にタンクの液の量を見よう。'
+      : st.warned ? (st.looked ? 'タンクの液がほとんどありません。空のままウォッシャのスイッチを入れると、ポンプがこわれることがあります。結果をえらぼう。' : 'タンクの液を見ないで、ウォッシャを出そうとしました。空のままスイッチを入れると、ポンプがこわれることがあります。先にタンクの液の量を見よう。')
+      : st.dry && kind === 'clog' && st.tried ? WASH_CASES.clog.see + '（ワイパーは、乾いたまま動かさず、液を出してから動かします）'
       : st.dry ? 'ワイパーは、乾いたまま動かさず、ウォッシャの液を出してから動かします（国土交通省の点検のしかた）。'
       : st.wiped && st.sprayed ? WASH_CASES[kind].see
       : st.tried && !st.sprayed && kind === 'clog' ? WASH_CASES.clog.see

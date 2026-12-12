@@ -1,5 +1,5 @@
 // 第17章 運転席とエンジンルームの日常点検：見てさわる（自作の絵。点検のしかたは国土交通省「忘れないで！クルマの点検・整備」。docs/FACTS.md 第17章）
-import { E } from './mech.js?v=2026.12.11-83';
+import { E } from './mech.js?v=2026.12.11-84';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };
@@ -97,8 +97,8 @@ export function levelToy(host, opt = {}) {
       }
       E('line', { x1: x - 4, y1: UP, x2: x + 78, y2: UP, class: 'bl-line' }, svg);
       E('line', { x1: x - 4, y1: LO, x2: x + 78, y2: LO, class: 'bl-line' }, svg);
-      E('text', { x: x + 80, y: UP + 4, class: 'toy-t s', style: 'text-anchor:end' }, svg).textContent = L.hi;
-      E('text', { x: x + 80, y: LO + 4, class: 'toy-t s', style: 'text-anchor:end' }, svg).textContent = L.lo;
+      E('text', { x: x + 78, y: UP - 4, class: 'toy-t s cb-lvl', style: 'text-anchor:end' }, svg).textContent = L.hi;
+      E('text', { x: x + 78, y: LO - 4, class: 'toy-t s cb-lvl', style: 'text-anchor:end' }, svg).textContent = L.lo;
       E('text', { x: x + 37, y: TOP + H + 26, class: 'toy-t s' }, svg).textContent = L.name;
     });
     info.innerHTML = '';

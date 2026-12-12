@@ -4,7 +4,7 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };
 
 export const LESSON8 = [
-  { text: '大型のトラックやバスは、圧縮した空気の力でブレーキをかける【エアブレーキ】を使います。まず、【コンプレッサ】が空気を【エア・タンク】にためます。「エンジンをかける」を押して、空気圧力計を見よう。',
+  { text: '大型のトラックやバスの多くは、圧縮した空気の力でブレーキをかける【エアブレーキ】を使います。まず、【コンプレッサ】が空気を【エア・タンク】にためます。「エンジンをかける」を押して、空気圧力計を見よう。',
     toy: 'air', goal: (s) => s.ok,
     done: '日常点検では、エンジンをかけたとき空気圧力が極端に遅く上がらないか、圧力計の範囲に入っているかを見ます（範囲は車ごとにちがいます）。' },
   { text: 'ブレーキ・ペダルをふんで、離してみよう。空気の流れと、離したときの音に注目しよう。',

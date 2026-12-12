@@ -1,23 +1,24 @@
 // 第10章：トラック1台。自作の大型トラック（キャブの下にエンジンがある形）の横からの絵で、装置の場所と役目を見る。
 // 場所は一般的な例。メーカー・車によってちがう（左右・前後・数も）。
-import { E, svgPoint } from './mech.js?v=2026.12.11-97';
+import { E, svgPoint } from './mech.js?v=2026.12.11-98';
+import { LAMPS } from './lamps.js?v=2026.12.11-98';
 
 // x,y,w,h：絵の中の場所（例）。ch：くわしく学ぶ章。lamp：関係する警告灯（図鑑のid）
 export const TPARTS = [
-  { id: 'engine', name: 'エンジン', x: 66, y: 124, w: 58, h: 52, ch: 2, role: 'ピストンの上下を、クランク軸の回転に変えて力を出す。この絵（運転席が前にある形）では、キャブ（運転席）の下。' },
+  { id: 'engine', name: 'エンジン', x: 66, y: 124, w: 58, h: 52, ch: 2, role: 'ピストンの上下を、クランク軸の回転に変えて力を出す。この絵（運転席が前にある形）では、キャブ（運転席）の下。', lamp: 'engine' },
   { id: 'rad', name: 'ラジエータ', x: 16, y: 124, w: 20, h: 62, ch: 4, role: '冷却水を風で冷ます。この絵では、いちばん前。', lamp: 'water' },
   { id: 'turbo', name: 'ターボ', x: 128, y: 124, w: 24, h: 24, ch: 5, role: '排気ガスの力で、空気を押しこむ。' },
   { id: 'trans', name: '変速機', x: 100, y: 182, w: 52, h: 26, ch: 7, role: '歯車で回転とトルクを変える。エンジンのすぐ後ろ。' },
   { id: 'prop', name: 'プロペラシャフト', x: 156, y: 212, w: 128, h: 12, ch: 7, role: '変速機から後ろのデフへ力を送る長い軸。' },
   { id: 'diff', name: 'デフ', x: 288, y: 206, w: 32, h: 28, ch: 7, role: 'カーブで左右の後輪の回転に差を作る。後ろから車の下をのぞくと見える。' },
-  { id: 'ftank', name: '燃料タンク', x: 160, y: 152, w: 60, h: 40, ch: 3, role: '軽油をためる。この絵では、フレームの横。' },
+  { id: 'ftank', name: '燃料タンク', x: 160, y: 152, w: 60, h: 40, ch: 3, role: '軽油をためる。この絵では、フレームの横。', lamp: 'fuel' },
   { id: 'ffilter', name: '燃料フィルタ', x: 128, y: 152, w: 24, h: 26, ch: 3, role: '燃料のゴミをこし、水を分けてためる。', lamp: 'fwater' },
   { id: 'batt', name: 'バッテリー', x: 226, y: 156, w: 40, h: 34, ch: 6, role: '12Vを2個直列で24V。エンジンをかける電気を出す。', lamp: 'charge' },
   { id: 'alt', name: 'オルタネータ', x: 42, y: 124, w: 22, h: 22, ch: 6, role: 'エンジンで回って発電し、バッテリーを充電する。', lamp: 'charge' },
   { id: 'starter', name: 'スタータ', x: 66, y: 182, w: 30, h: 20, ch: 6, role: 'バッテリーの電気でエンジンを回してかける。' },
   { id: 'after', name: '後処理装置（DPF・尿素SCR）', x: 268, y: 124, w: 52, h: 30, ch: 5, role: '排気のすすをためて燃やし（DPF）、NOx を減らす（尿素SCR）。', lamp: 'dpfb' },
   { id: 'urea', name: '尿素水タンク', x: 222, y: 124, w: 40, h: 28, ch: 5, role: '尿素SCRに使う尿素水をためる。メーカー指定の尿素水を入れる。', lamp: 'ulow' },
-  { id: 'air', name: 'エア・タンク', x: 160, y: 124, w: 56, h: 22, ch: 8, role: 'エアブレーキの圧縮空気をためる。底に水がたまるので日常点検で抜く。' },
+  { id: 'air', name: 'エア・タンク', x: 160, y: 124, w: 56, h: 22, ch: 8, role: 'エアブレーキの圧縮空気をためる。底に水がたまるので日常点検で抜く。', lamp: 'air' },
   { id: 'steer', name: 'かじ取り装置', x: 98, y: 230, w: 52, h: 16, ch: 12, role: 'ハンドルを回して、前のタイヤの向きを変える。ギヤ・ボックス、ロッド・アーム類、ナックルなど。' },
   { id: 'leaf', name: 'ばね（板ばね）', x: 24, y: 212, w: 72, h: 18, ch: 12, role: '板ばね（リーフ・スプリング）で、路面からの衝撃をやわらげる。Uボルトで車軸に固定する。この絵は前の車軸の上の例。後ろの車軸にもある。' },
   { id: 'tire', name: 'タイヤとホイール', x: 300, y: 262, w: 54, h: 54, ch: 9, role: 'ナットのゆるみ、さび汁、空気圧などを日常点検で見る。車輪脱落は左後輪に多い。' }
@@ -63,7 +64,7 @@ export function truckToy(host, opt = {}) {
     if (mode === 'explore' && st.sel) {
       const q = TPARTS.find(x => x.id === st.sel);
       if (opt.goChapter) { const b = document.createElement('button'); b.className = 'btn toy-b'; b.textContent = `第${q.ch}章を見る`; b.onclick = () => opt.goChapter(q.ch); info.append(b); }
-      if (q.lamp && opt.goLamp) { const b = document.createElement('button'); b.className = 'btn toy-b'; b.textContent = '関係する警告灯'; b.onclick = () => opt.goLamp(q.lamp); info.append(b); }
+      if (q.lamp && opt.goLamp) { const b = document.createElement('button'); b.className = 'btn toy-b'; b.textContent = '警告灯：' + ((LAMPS.find(l => l.id === q.lamp) || {}).name || '図鑑で見る'); b.onclick = () => opt.goLamp(q.lamp); info.append(b); }
     }
     if (opt.onChange) opt.onChange({ seen: st.seen.size, right: st.right });
   }

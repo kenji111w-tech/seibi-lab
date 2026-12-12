@@ -1,5 +1,5 @@
 // 第7章：力を伝える（クラッチ・変速機・プロペラシャフト・デフ）。SVG・自作の絵。ギア比の数は例。
-import { E } from './mech.js?v=2026.12.11-71';
+import { E } from './mech.js?v=2026.12.11-72';
 
 export const GEARS = [{ n: '1速', r: 4 }, { n: '2速', r: 2 }, { n: '3速', r: 1 }]; // 例の変速比（回転を何分の1にするか）
 export const FINAL = 4; // 例：デフでの減速
@@ -16,9 +16,9 @@ export function driveToy(host, opt = {}) {
     svg.innerHTML = '';
     E('rect', { x: 0, y: 0, width: 360, height: 250, rx: 14, class: 'toy-bg' }, svg);
     // 上から見た図：左がエンジン（前）、右が後輪
-    const box = (x, w, t, cls) => { E('rect', { x, y: 70, width: w, height: 60, rx: 8, class: 'v-box ' + (cls || '') }, svg); E('text', { x: x + w / 2, y: 105, class: 'toy-t s' }, svg).textContent = t; };
-    box(6, 60, 'エンジン'); box(70, 58, 'クラッチ', st.clutch ? 'on' : 'off'); box(132, 58, `変速機`);
-    E('text', { x: 161, y: 150, class: 'toy-t s' }, svg).textContent = GEARS[st.gear].n;
+    const box = (x, w, t, cls, ty = 105) => { E('rect', { x, y: 70, width: w, height: 60, rx: 8, class: 'v-box ' + (cls || '') }, svg); E('text', { x: x + w / 2, y: ty, class: 'toy-t s' }, svg).textContent = t; };
+    box(6, 60, 'エンジン'); box(70, 58, 'クラッチ', st.clutch ? 'on' : 'off'); box(132, 58, `変速機`, '', 96);
+    E('text', { x: 161, y: 118, class: 'toy-t s' }, svg).textContent = GEARS[st.gear].n;
     const on = st.clutch;
     E('line', { x1: 190, y1: 100, x2: 262, y2: 100, class: 'v-shaft' + (on ? ' on' : '') }, svg);
     E('text', { x: 222, y: 146, class: 'toy-t s' }, svg).textContent = 'プロペラシャフト';

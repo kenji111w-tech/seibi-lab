@@ -1,43 +1,43 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-70';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-70';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-70';
-import { engineToy } from './engine.js?v=2026.12.11-70';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-70';
-import { fuelToy } from './fuel.js?v=2026.12.11-70';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-70';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-70';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-70';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-70';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-70';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-70';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-70';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-70';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-70';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-70';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-70';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-70';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-70';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-70';
-import { truckToy } from './truck.js?v=2026.12.11-70';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-70';
-import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-70';
-import { steerToy, springToy } from './steer.js?v=2026.12.11-70';
-import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-70';
-import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-70';
-import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-70';
-import { toolToy, gapToy } from './tools14.js?v=2026.12.11-70';
-import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-70';
-import { scanToy, aimToy } from './ecu.js?v=2026.12.11-70';
-import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-70';
-import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-70';
-import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-70';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-70';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-71';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-71';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-71';
+import { engineToy } from './engine.js?v=2026.12.11-71';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-71';
+import { fuelToy } from './fuel.js?v=2026.12.11-71';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-71';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-71';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-71';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-71';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-71';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-71';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-71';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-71';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-71';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-71';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-71';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-71';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-71';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-71';
+import { truckToy } from './truck.js?v=2026.12.11-71';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-71';
+import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-71';
+import { steerToy, springToy } from './steer.js?v=2026.12.11-71';
+import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-71';
+import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-71';
+import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-71';
+import { toolToy, gapToy } from './tools14.js?v=2026.12.11-71';
+import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-71';
+import { scanToy, aimToy } from './ecu.js?v=2026.12.11-71';
+import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-71';
+import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-71';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-71';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-71';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-70';
+const APP_VERSION = '2026.12.11-71';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11, 12: LESSON12, 13: LESSON13, 14: LESSON14, 15: LESSON15, 16: LESSON16 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11, 12: GENS12, 13: GENS13, 14: GENS14, 15: GENS15, 16: GENS16 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11, 12: PRACTICE12, 13: PRACTICE13, 14: PRACTICE14, 15: PRACTICE15, 16: PRACTICE16 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11, 12: TEST12, 13: TEST13, 14: TEST14, 15: TEST15, 16: TEST16 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -138,7 +138,7 @@ function map() {
       h('span', { cls: 'chap-no' }, n), h('span', { cls: 'chap-t' }, h('b', {}, C.title), h('small', {}, C.sub)), badge);
   }));
   const nx = CHAPTERS.find(C => isOpen(C.no) && !cs(C.no).passed);
-  const nextCard = nx ? h('button', { cls: 'step next-up', on: { click: () => chapter(nx.no) } }, h('b', {}, `▶ つづき：第${nx.no}章 ${nx.title}`), h('small', {}, cs(nx.no).lesson ? '練習と確認テストへ' : '見てさわるから始めよう'))
+  const nextCard = nx ? h('button', { cls: 'step next-up', on: { click: () => chapter(nx.no) } }, h('span', { cls: 'next-label' }, '▶ つづき'), h('b', {}, `第${nx.no}章 ${nx.title}`), h('small', {}, cs(nx.no).lesson ? '練習と確認テストへ' : '見てさわるから始めよう'))
     : h('button', { cls: 'step next-up', on: { click: road } }, h('b', {}, '🎓 全部の章に合格！'), h('small', {}, '整備士への道の模擬テストで、力だめししよう'));
   screen('章の地図', title, nextCard, h('p', { cls: 'guide' }, '上から順に進みます。確認テストに合格すると、次の章が開きます。図鑑・症状さがし・苦手の復習・整備士への道は、いちばん下にあります。'), list,
     h('button', { cls: 'step', on: { click: lamps } }, h('b', {}, '🚨 警告灯の図鑑'), h('small', {}, '意味・対処法・どこが悪そうか・取扱説明書のどこを見るか')),

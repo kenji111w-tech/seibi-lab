@@ -1,5 +1,5 @@
 // 第7章：力を伝える（クラッチ・変速機・プロペラシャフト・デフ）。SVG・自作の絵。ギア比の数は例。
-import { E } from './mech.js?v=2026.12.11-70';
+import { E } from './mech.js?v=2026.12.11-71';
 
 export const GEARS = [{ n: '1速', r: 4 }, { n: '2速', r: 2 }, { n: '3速', r: 1 }]; // 例の変速比（回転を何分の1にするか）
 export const FINAL = 4; // 例：デフでの減速

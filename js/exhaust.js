@@ -1,5 +1,5 @@
 // 第5章：ターボ・DPF・尿素SCR（SVG・自作の絵）。表示や操作はメーカーごとにちがうので、ここは「しくみ」を見るための例。
-import { E } from './mech.js?v=2026.12.11-70';
+import { E } from './mech.js?v=2026.12.11-71';
 
 // ---------- ターボ ----------
 export function turboToy(host, opt = {}) {

@@ -1,5 +1,5 @@
 // 第17章 運転席とエンジンルームの日常点検：見てさわる（自作の絵。点検のしかたは国土交通省「忘れないで！クルマの点検・整備」。docs/FACTS.md 第17章）
-import { E } from './mech.js?v=2026.12.11-84';
+import { E } from './mech.js?v=2026.12.11-85';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };
@@ -84,7 +84,7 @@ export function levelToy(host, opt = {}) {
     E('text', { x: 180, y: 20, class: 'toy-t s' }, svg).textContent = '液の量は例です';
     LEVELS.forEach((L, i) => {
       const x = 30 + i * 112, g = E('g', { class: 'bl-cell', 'data-id': L.id }, svg), TOP = 40, H = 110, UP = TOP + 20, LO = TOP + 80;
-      E('rect', { x: x - 10, y: TOP - 10, width: 94, height: H + 20, class: 'bl-hit' }, g);
+      E('rect', { x: x - 10, y: TOP - 10, width: 94, height: H + 20, class: 'bl-hit' + (st.ok && L.id === low ? ' cb-pick' : '') }, g);
       if (L.id === 'oil') {
         // オイル・ゲージ（棒）
         E('rect', { x: x + 32, y: TOP, width: 10, height: H, rx: 4, class: 'cb-gauge' }, g);

@@ -1,6 +1,6 @@
 // 第17章 運転席とエンジンルームの日常点検：見てさわる と 練習問題
 // 点検のしかたは国土交通省「忘れないで！クルマの点検・整備」（docs/FACTS.md 第17章）。項目は第11章の大型車の日常点検表と同じ。
-import { WASH_CASES, LEVELS } from './cabin17.js?v=2026.12.11-84';
+import { WASH_CASES, LEVELS } from './cabin17.js?v=2026.12.11-85';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };

@@ -33,7 +33,7 @@ export const LAMPS = [
   { id: 'dpfb', name: 'DPFのランプ（点滅）', color: 'amber', ch: 5, blink: true,
     icon: '<rect x="6" y="14" width="36" height="20" rx="4" stroke-width="3" fill="none"/><circle cx="14" cy="24" r="2.5"/><circle cx="22" cy="20" r="2.5"/><circle cx="22" cy="28" r="2.5"/><circle cx="30" cy="24" r="2.5"/><circle cx="36" cy="20" r="2"/>',
     means: 'DPFにすすがたまり、自動再生がすまなかった。手動再生が必要。',
-    action: ['安全な所に止めて、手動再生をする', 'すぐにするか、一定時間内でよいかは、取扱説明書で確かめる'],
+    action: ['手動再生をする（やり方は取扱説明書で）', 'すぐにするか、一定時間内でよいかは、取扱説明書で確かめる'],
     where: 'DPF（すすがたまっている）。走り方によっては（低速で走る・エンジンの停止をくり返すなど）、自動再生がすまないことがある。',
     manual: '「DPF」「手動再生」（名前はメーカーでちがう）',
     src: '国交省・メーカー4社・全ト協のちらし' },

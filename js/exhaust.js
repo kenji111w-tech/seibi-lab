@@ -1,5 +1,5 @@
 // 第5章：ターボ・DPF・尿素SCR（SVG・自作の絵）。表示や操作はメーカーごとにちがうので、ここは「しくみ」を見るための例。
-import { E } from './mech.js?v=2026.12.11-87';
+import { E } from './mech.js?v=2026.12.11-88';
 
 // ---------- ターボ ----------
 export function turboToy(host, opt = {}) {
@@ -94,7 +94,7 @@ export function dpfToy(host, opt = {}) {
   };
   const row = document.createElement('div'); row.className = 'toy-btns'; row.append(bRun);
   if (mode === 'city') {
-    const bM = document.createElement('button'); bM.className = 'btn toy-b'; bM.textContent = '安全な所に止めて、手動再生をする';
+    const bM = document.createElement('button'); bM.className = 'btn toy-b'; bM.textContent = '手動再生をする';
     bM.onclick = () => { if (st.lamp !== 'blink') return; st.lamp = 'off'; st.regen = true; run(() => { st.soot -= 0.05; if (st.soot <= 0.1) { st.soot = 0.1; st.regen = false; st.manualDone = true; return true; } }); };
     row.append(bM);
   }

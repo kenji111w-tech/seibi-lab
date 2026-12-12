@@ -1,6 +1,6 @@
 // 第8章：エアブレーキ（コンプレッサ→タンク→ブレーキ・バルブ→ブレーキ・チャンバ→ドラム）、タンクの水抜き、排気ブレーキ。SVG・自作の絵
 // 空気圧の数値は車ごとにちがうので使わない（圧力計の「範囲」で表す）
-import { E } from './mech.js?v=2026.12.11-68';
+import { E } from './mech.js?v=2026.12.11-69';
 
 export function airToy(host, opt = {}) {
   const st = { run: false, p: 0.1, press: false, applied: false, released: false, water: opt.water ? 1 : 0, drained: false, hiss: 0, t: null };

@@ -26,7 +26,7 @@ export const LAMPS = [
   { id: 'fwater', name: '燃料フィルタの水の警告', color: 'amber', ch: 3,
     icon: '<rect x="14" y="8" width="20" height="32" rx="5" stroke-width="3" fill="none"/><path d="M24 26c-4 5-5 7-5 9a5 5 0 0 0 10 0c0-2-1-4-5-9z"/>',
     means: '燃料フィルタの底に、水がたまった。',
-    action: ['燃料フィルタの水を抜く（自分でできないときは整備工場へ）', '水を抜いたあとはエア抜き', '抜いた水には燃料がまざるので、火を近づけず、よくふき取る'],
+    action: ['燃料フィルタの水を抜く（やり方はその車の取扱説明書で。自分でできないときは整備工場へ）', '水を抜いたあとはエア抜き', '抜いた水には燃料がまざるので、火を近づけず、よくふき取る'],
     where: '燃料フィルタにたまった水。そのままだと、燃料系の部品がこわれるおそれ。',
     manual: '「燃料フィルタ」（水抜き・エア抜き）',
     src: 'Kia 公開取扱説明書（Fuel filter for diesel）' },
@@ -76,9 +76,9 @@ export const LAMPS = [
     icon: '<circle cx="24" cy="24" r="15" stroke-width="3" fill="none"/><path d="M6 12c-4 7-4 17 0 24M42 12c4 7 4 17 0 24" stroke-width="3" fill="none"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="700" stroke="none">ABS</text>',
     means: 'ABS（急ブレーキのときに車輪がロックするのを防ぐしくみ）の異常。ふつうのブレーキは使えるが、ABSがはたらかないおそれ。エンジンをかけた直後に数秒点いて消えるのは、ふつう。',
     action: ['ただちに点検を受ける（整備管理者や整備工場に連絡）'],
-    where: 'ABSのしくみ（電子制御装置）の異常。スキャンツールで故障の記録を読んで調べる。',
+    where: 'ABSのしくみ（電子制御装置）の異常。整備工場でスキャンツールをつなぎ、記録された故障コードを読んで調べる。',
     manual: '「警告灯がついたときは」と「ABS」',
-    src: 'ホンダ公開取扱説明書（ABS警告灯。乗用車の例）' }
+    src: 'ホンダ公開取扱説明書（ABS警告灯。乗用車の例）、国土交通省（OBD検査・OBD点検）' }
 ];
 export const lampSvg = (L, size = 48) => `<svg viewBox="0 0 48 48" width="${size}" height="${size}" class="lamp-ic ${L.color}${L.blink ? ' blink' : ''}" aria-hidden="true">${L.icon}</svg>`;
 

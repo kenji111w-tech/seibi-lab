@@ -1,5 +1,13 @@
 // 第12章 かじ取りとばね：見てさわる（自作の絵。数値は仕組みを見るための例）
-import { E } from './mech.js?v=2026.12.11-93';
+import { E, svgPoint } from './mech.js?v=2026.12.11-94';
+// 押した所に部品がなくても、近く（28 以内）にある部品をえらぶ（小さい部品も押しやすく）
+function nearPart(svg, e) {
+  const g = e.target.closest && e.target.closest('.st-part'); if (g) return g;
+  const pt = svgPoint(svg, e); if (!pt) return null;
+  let best = null, bd = 28;
+  svg.querySelectorAll('.st-part').forEach(q => { const b = q.getBBox(); const dx = Math.max(b.x - pt.x, 0, pt.x - (b.x + b.width)), dy = Math.max(b.y - pt.y, 0, pt.y - (b.y + b.height)); const d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = q; } });
+  return best;
+}
 
 const btn = (text, on, cls = '') => { const b = document.createElement('button'); b.className = 'btn toy-b ' + cls; b.textContent = text; b.onclick = on; return b; };
 
@@ -83,7 +91,7 @@ export function steerToy(host, opt = {}) {
     }
     if (opt.onChange) opt.onChange({ ...st });
   }
-  svg.addEventListener('click', e => { const g = e.target.closest && e.target.closest('.st-part'); st.tap = g ? (st.tap === g.dataset.id ? '' : g.dataset.id) : ''; draw(); });
+  svg.addEventListener('click', e => { const g = nearPart(svg, e); st.tap = g ? (st.tap === g.dataset.id ? '' : g.dataset.id) : ''; draw(); });
   draw();
   return { get state() { return { ...st }; } };
 }
@@ -162,7 +170,7 @@ export function springToy(host, opt = {}) {
     }
     if (opt.onChange) opt.onChange({ bumpGood: st.bumpGood, bumpBad: st.bumpBad, tap: st.tap, tapped: (st.tapped = st.tapped || new Set()).add(st.tap) && [...st.tapped] });
   }
-  svg.addEventListener('click', e => { if (st.moving) return; const g = e.target.closest && e.target.closest('.st-part'); st.tap = g ? (st.tap === g.dataset.id ? '' : g.dataset.id) : ''; draw(); });
+  svg.addEventListener('click', e => { if (st.moving) return; const g = nearPart(svg, e); st.tap = g ? (st.tap === g.dataset.id ? '' : g.dataset.id) : ''; draw(); });
   draw();
   return { get state() { return { ...st }; } };
 }

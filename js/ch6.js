@@ -50,9 +50,12 @@ function jump() {
   const q = pick(Q); return quiz('jump', 'バッテリーあがり', q[0], q[1], q[2], q[3]);
 }
 function code() {
-  const [rank, size, len, lr] = [pick([75, 95, 115, 130, 150]), pick(['D', 'E', 'F', 'G', 'H']), pick([26, 31, 41, 51, 52]), pick(['R', 'L'])];
-  const name = `${rank}${size}${len}${lr}`, kind = pick(['len', 'lr', 'rank']);
-  if (kind === 'len') return quiz('code', 'バッテリーの形式', `バッテリーの形式「${name}」の「${len}」は何を表す？`, '長さ（cm）', ['性能ランク', '電圧（V）', '端子の位置'], `${name}：${rank}＝性能ランク、${size}＝幅と高さの記号、${len}＝長さ（cm）、${lr}＝端子の位置。`);
+  // 実際にある形式だけ（公的な入札資料・部品会社の表で確かめた。FACTS.md）。大きいもの（F51 など）は R/L のないものもある
+  const NAMES = ['80D26R', '90D26R', '105D31R', '105D31L', '115E41R', '130E41R', '130E41L', '130F51', '150F51', '170F51', '155G51', '195G51', '210H52', '245H52'];
+  const name = pick(NAMES), [, r, sz, ln, side] = name.match(/^(\d+)([A-H])(\d+)([RL]?)$/);
+  const rank = r, size = sz, len = ln, lr = side;
+  const kind = lr ? pick(['len', 'lr', 'rank']) : pick(['len', 'rank']);
+  if (kind === 'len') return quiz('code', 'バッテリーの形式', `バッテリーの形式「${name}」の「${len}」は何を表す？`, '長さ（cm）', ['性能ランク', '電圧（V）', '端子の位置'], `${name}：${rank}＝性能ランク、${size}＝幅と高さの記号、${len}＝長さ（cm）` + (lr ? `、${lr}＝端子の位置。` : '。（大きいバッテリーには、端子の位置の R/L が付かないものもあります）'));
   if (kind === 'rank') return quiz('code', 'バッテリーの形式', `バッテリーの形式「${name}」の、はじめの「${rank}」は何を表す？`, '性能ランク（数が大きいほど性能が高い）', ['長さ（cm）', '電圧（V）', '重さ（kg）'], `はじめの数は、容量と始動性をあわせた性能ランクです。${len}は長さ（cm）。`);
   return quiz('code', 'バッテリーの形式', `バッテリーの形式「${name}」の、さいごの「${lr}」は何を表す？`, '端子の位置', ['電圧', '長さ', '性能ランク'], '端子を手前にして上から見て、−端子が右なら R、左なら L です。');
 }

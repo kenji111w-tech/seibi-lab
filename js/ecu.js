@@ -1,5 +1,5 @@
 // 第15章 電子制御装置と診断：見てさわる（自作の絵。記録の内容と角度の数値は、仕組みを見るための例）
-import { E } from './mech.js?v=2026.12.11-89';
+import { E } from './mech.js?v=2026.12.11-90';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };

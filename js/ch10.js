@@ -1,5 +1,5 @@
 // 第10章 トラック1台：見てさわる と 練習問題（これまでの章のまとめ）
-import { TPARTS } from './truck.js?v=2026.12.11-89';
+import { TPARTS } from './truck.js?v=2026.12.11-90';
 const LEARNED = TPARTS.filter(p => p.ch <= 10); // 第10章までに学んだ装置だけで問題を作る（かじ取り・ばねは第12章）
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -12,7 +12,7 @@ export const LESSON10 = [
   { text: 'こんどは、名前を聞かれた装置をタップしよう。5問正解でクリア。',
     toy: 'truck', opt: { mode: 'find' }, goal: (s) => s.right >= 5,
     done: '場所がわかると、点検や故障さがしのときに、どこを見ればよいかがわかります（場所は車によってちがうので、本物は取扱説明書の図で確かめます）。' },
-  { text: 'まとめ（トラック1台の通り道）\n・力：エンジン → クラッチ → 変速機 → プロペラシャフト → デフ → 後輪\n・燃料：タンク → フィルタ → サプライポンプ → コモンレール → インジェクタ\n・空気：ターボで押しこむ → エンジン。排気はターボを回してから → 後処理装置（DPF・尿素SCR）→ 外へ\n・冷却：ウォーターポンプ → エンジン → サーモスタット → ラジエータ\n・電気：バッテリー（12V×2の直列で24V）← オルタネータで充電、スタータでエンジンをかける\n・ブレーキ：コンプレッサ → エア・タンク → ブレーキ・バルブ → ブレーキ・チャンバ', summary: true }
+  { text: 'まとめ（トラック1台の通り道）\n・力：エンジン → クラッチ → 変速機 → プロペラシャフト → デフ → 後輪\n・燃料：タンク → フィルタ → サプライポンプ → コモンレール → インジェクタ（順番は一例）\n・空気：ターボで押しこむ → エンジン。排気はターボを回してから → 後処理装置（DPF・尿素SCR）→ 外へ\n・冷却：ウォーターポンプ → エンジン → サーモスタット → ラジエータ\n・電気：バッテリー（12V×2の直列で24V）← オルタネータで充電、スタータでエンジンをかける\n・ブレーキ：コンプレッサ → エア・タンク → ブレーキ・バルブ → ブレーキ・チャンバ', summary: true }
 ];
 
 function role() {
@@ -25,9 +25,10 @@ const FLOWS = [
   ['ブレーキの空気', ['コンプレッサ', 'エア・タンク', 'ブレーキ・バルブ', 'ブレーキ・チャンバ']]
 ];
 function flow() {
-  const [name, path] = pick(FLOWS), i = Math.random() * (path.length - 1) | 0;
+  // 燃料は、フィルタやポンプの順番が車でちがうことがあるので（FACTS 第3章）、サプライポンプから先だけを聞く
+  const [name, path] = pick(FLOWS), i = name === '燃料' ? 2 + (Math.random() * 2 | 0) : Math.random() * (path.length - 1) | 0;
   const others = FLOWS.flatMap(f => f[1]).filter(x => x !== path[i + 1] && x !== path[i]);
-  return quiz('flow', '通り道', `${name}の通り道で、「${path[i]}」の次は？`, path[i + 1], shuffle([...new Set(others)]).slice(0, 3), `${name}：${path.join(' → ')}`);
+  return quiz('flow', '通り道', `${name}の通り道で、「${path[i]}」の次は？`, path[i + 1], shuffle([...new Set(others)]).slice(0, 3), `${name}：${path.join(' → ')}` + (name === '燃料' ? '（フィルタやポンプの数・順番は、車によって少しちがいます）' : ''));
 }
 function lampLink() {
   const Q = [

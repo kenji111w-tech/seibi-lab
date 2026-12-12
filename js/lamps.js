@@ -80,7 +80,7 @@ export const LAMPS = [
     manual: '「警告灯がついたときは」と「エンジン警告灯」',
     src: 'トヨタ公開取扱説明書（警告灯がついたときは。乗用車の例）、国土交通省（OBD点検）' },
   { id: 'srs', name: 'SRSエアバッグ警告灯', color: 'amber', ch: 15,
-    icon: '<circle cx="18" cy="12" r="5" stroke-width="3" fill="none"/><path d="M14 20h8l3 10h7v5h-11l-3-9" stroke-width="3" fill="none"/><circle cx="34" cy="20" r="7" stroke-width="3" fill="none"/>',
+    icon: '<circle cx="13" cy="9" r="4.5" stroke-width="3" fill="none"/><path d="M13 15l2 13h12l3 12" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16l3 18h12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M15 21l7-3" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="17" r="9" stroke-width="3" fill="none"/>',
     means: 'エアバッグのしくみ（SRSエアバッグシステム）や、プリテンショナー付きシートベルトの異常。',
     action: ['ただちに販売店や整備工場で点検を受ける（くわしくは、その車の取扱説明書で）'],
     where: 'エアバッグのしくみ、プリテンショナー付きシートベルトのしくみ。',

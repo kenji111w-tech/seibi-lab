@@ -6,7 +6,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8771/'); pg.evaluate("localStorage.clear()"); pg.goto('http://localhost:8771/'); pg.wait_for_timeout(300)
     pg.evaluate("""()=>{const G=window.__dbg.GENS;for(const n in G)for(const k in G[n]){const f=G[n][k];G[n][k]=(...a)=>{const r=f(...a);window.__last=r;return r;}}}""")
     pg.locator('button').first.click(); pg.wait_for_timeout(150)
-    for n in range(1,17):
+    for n in range(1,18):
         chaps=pg.locator('.chap')
         # lock state of chapter n and n+1 before
         txt=chaps.nth(n-1).inner_text()

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(viewport={'width':360,'height':740}, has_touch=True)
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and errs.append(m.text))
     pg.goto('http://localhost:8771/')
-    pg.evaluate("b=>localStorage.setItem('seibi-lab-v1',JSON.stringify({big:b,chap:Object.fromEntries([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>[n,{passed:true}]))}))", big)
+    pg.evaluate("b=>localStorage.setItem('seibi-lab-v1',JSON.stringify({big:b,chap:Object.fromEntries([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(n=>[n,{passed:true}]))}))", big)
     pg.goto('http://localhost:8771/'); pg.wait_for_timeout(300)
     def close():
         pg.evaluate("document.querySelectorAll('.overlay').forEach(o=>o.remove())")
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for scr in ['map()','words()','lamps()','lampPractice()','search()']:
         pg.evaluate(D+scr); pg.wait_for_timeout(80); chk(scr)
     nL=pg.evaluate("Object.fromEntries(Object.entries(window.__dbg.LESSONS).map(([k,v])=>[k,v.length]))")
-    for n in range(1,17):
+    for n in range(1,18):
         pg.evaluate(f"{D}chapter({n})"); pg.wait_for_timeout(60); chk(f'ch{n}')
         for i in range(nL[str(n)]):
             pg.evaluate(f"{D}lesson({n},{i})"); pg.wait_for_timeout(120); chk(f'L{n}-{i}')

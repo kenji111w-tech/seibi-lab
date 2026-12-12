@@ -1,5 +1,5 @@
 // 第10章 トラック1台：見てさわる と 練習問題（これまでの章のまとめ）
-import { TPARTS } from './truck.js?v=2026.12.11-81';
+import { TPARTS } from './truck.js?v=2026.12.11-82';
 const LEARNED = TPARTS.filter(p => p.ch <= 10); // 第10章までに学んだ装置だけで問題を作る（かじ取り・ばねは第12章）
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };

@@ -291,6 +291,7 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 .lt-ops { flex-wrap:wrap; } .lt-ops .toy-b { flex:1 1 40%; }
 .lt-ans { display:flex; flex-direction:column; gap:6px; margin-top:8px; } .lt-ans .small { margin:0; }
 .bl-case { fill:#2b3440; } .bl-liq { fill:#9fd3ff; } .bl-liq.low { fill:#ffb21e; } .bl-hit { fill:#f1f4f8; } .bl-cell { cursor:pointer; }
+.cb-drop { fill:#5aa9e6; } .cb-arc { fill:none; stroke:#8fb7d8; stroke-width:3; stroke-dasharray:5 5; } .cb-streak { fill:none; stroke:#7f8b99; stroke-width:3; } .cb-wiper { stroke:#2b3440; stroke-width:6; stroke-linecap:round; } .cb-pivot { fill:#2b3440; } .cb-tank { fill:#f8fbff; stroke:#8a96a3; stroke-width:2; } .cb-liq { fill:#9fd3ff; } .cb-liq.brake { fill:#e8d27a; } .cb-gauge { fill:#e6ebf2; stroke:#8a96a3; stroke-width:1.5; } .cb-oil { fill:#c49a3a; }
 .bl-line { stroke:#c2382c; stroke-width:2; stroke-dasharray:6 4; }
 
 /* 章の中の「つぎはここ」 */

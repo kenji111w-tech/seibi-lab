@@ -1,5 +1,5 @@
 // 第16章 灯火とバッテリの日常点検：見てさわる（自作の絵。色は保安基準の細目告示、点検のしかたは国土交通省の手引。docs/FACTS.md 第16章）
-import { E } from './mech.js?v=2026.12.11-91';
+import { E } from './mech.js?v=2026.12.11-92';
 
 const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
 const btn = (text, on, cls = '') => { const b = el('button', 'btn toy-b ' + cls, text); b.onclick = on; return b; };

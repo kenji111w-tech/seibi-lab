@@ -1,5 +1,5 @@
 // 第2章 エンジンの4つの行程（4サイクル・ディーゼル）：見てさわる と 練習問題
-import { STAGES, stageAt } from './engine.js?v=2026.12.11-90';
+import { STAGES, stageAt } from './engine.js?v=2026.12.11-91';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const list = shuffle([right, ...wrongs]); return Object.assign({ kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }, extra); };
@@ -53,7 +53,7 @@ function angle() {
 function diesel() {
   const Q = [
     ['ディーゼルエンジンで、燃料に火がつくのはなぜ？', '縮めて熱くなった空気に、燃料をふきこむから', ['点火プラグの火花で', '燃料をあらかじめ温めておくから'], 'ディーゼルには点火プラグがありません。空気を強く縮めると熱くなり、そこへ燃料をふきこむと、自然に火がつきます。'],
-    ['ディーゼルエンジンが「吸気」で吸いこむのは？', '空気だけ', ['空気と燃料をまぜたもの', '燃料だけ'], 'ディーゼルは空気だけを吸いこみ、燃料は膨張のはじめに、シリンダーの中へ直接ふきこみます。'],
+    ['ディーゼルエンジンが「吸気」で吸いこむのは？', '空気だけ', ['空気と燃料をまぜたもの', '燃料だけ'], 'ディーゼルは空気だけを吸いこみ、燃料は、圧縮して熱くなった空気の中へ、あとからふきこみます。'],
     ['4つの行程のうち、ピストンを押して力を生むのは？', '膨張（燃焼）', ['圧縮', '吸気', '排気'], '燃えたガスがピストンを押し下げる膨張の行程だけが力を生みます。ほかの3つの行程は、回る勢い（はずみ車）や、ほかのシリンダーの力で進みます。'],
     ['ピストンの上下の動きを、回る動きに変える部品は？', 'クランク軸', ['カム', '弁'], 'ピストンの動きはコンロッドを通して、クランク軸の回転に変わります。']
   ];

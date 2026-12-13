@@ -1,6 +1,6 @@
 // 第16章 灯火とバッテリの日常点検：見てさわる と 練習問題
 // 色は保安基準の細目告示、点検のしかたは国土交通省の手引（docs/FACTS.md 第16章）。尾灯は 2026-12-12 に告示で確かめた（赤色・夜間後方300m）。
-import { LIGHTS } from './lights16.js?v=2026.12.11-117';
+import { LIGHTS } from './lights16.js?v=2026.12.11-118';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };
@@ -13,7 +13,7 @@ export const LESSON16 = [
   { text: '「エンジンルーム」の点検では、【バッテリ液】の量も見ます。液が少ない槽をさがそう。',
     toy: 'battlv', goal: (s) => s.ok,
     done: 'バッテリ液は、各槽が UPPER〜LOWER のあいだにあるかを見ます。この項目は、走った距離や使い方から判断した、適切な時期に行えばよい項目です（国土交通省の手引）。' },
-  { text: 'まとめ（灯火とバッテリ）\n・灯火：エンジン・スイッチを入れて、点灯・点滅の具合を見る。レンズの汚れ・変色・損傷も見る\n・色：前照灯＝白、方向指示器＝橙、制動灯＝赤、後退灯＝白、尾灯＝赤（保安基準）\n・点かない灯は、直してから運行する\n・バッテリ液：各槽が UPPER〜LOWER のあいだか（適切な時期に）', summary: true }
+  { text: 'まとめ（灯火とバッテリ）\n・灯火：エンジン・スイッチを入れて、点灯・点滅の具合を見る。レンズの汚れ・変色・損傷も見る\n・色：前照灯＝白、方向指示器＝橙、制動灯＝赤、後退灯＝白、尾灯＝赤（保安基準）\n・見える距離（保安基準）：尾灯は夜間に後方300m、制動灯は昼間に後方100mから点灯を確かめられること。【番号灯】は夜間に後方20mからナンバーの数字を確かめられること\n・点かない灯は、直してから運行する\n・バッテリ液：車両を揺らすなどして、各槽が UPPER〜LOWER のあいだかを見る（適切な時期に）', summary: true }
 ];
 
 const COLORED = [['前照灯', '白'], ['方向指示器', '橙'], ['制動灯', '赤'], ['後退灯', '白'], ['尾灯', '赤']];

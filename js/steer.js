@@ -1,5 +1,5 @@
 // 第12章 かじ取りとばね：見てさわる（自作の絵。数値は仕組みを見るための例）
-import { E, svgPoint } from './mech.js?v=2026.12.11-117';
+import { E, svgPoint } from './mech.js?v=2026.12.11-118';
 // 押した所に部品がなくても、近く（28 以内）にある部品をえらぶ（小さい部品も押しやすく）
 function nearPart(svg, e) {
   const g = e.target.closest && e.target.closest('.st-part'); if (g) return g;

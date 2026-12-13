@@ -50,11 +50,20 @@ with sync_playwright() as p:
         chk(f'T{n}-result')
     # lamps each
     nl=pg.evaluate("document.querySelectorAll('.lamp-card, .lamp-row').length")
-    pg.evaluate(D+"lamps()"); cards=pg.locator('#app .lamp-card'); 
-    for i in range(cards.count()):
+    pg.evaluate(D+"lamps()"); pg.wait_for_timeout(120); cards=pg.locator("#app .lamp-card"); NC=cards.count()
+    for i in range(NC):
         pg.evaluate(D+"lamps()"); pg.wait_for_timeout(40); pg.locator('#app .lamp-card').nth(i).click(); pg.locator('#app button:visible').last.click() if False else None; pg.wait_for_timeout(50); chk(f'lamp{i}')
-    print('lampcards',cards.count())
+    print('lampcards',NC)  # 図鑑を開いたときの数（ループのあとの画面ではなく）
     for kw in ['煙','ナット','尿素','ブレーキ','x','ランプ','水','']:
         pg.evaluate(D+"search()"); pg.fill('.search-in',kw); pg.wait_for_timeout(50); chk('search '+kw)
+    # 整備士への道・二級（総合）の練習（説明・問題40問・結果）
+    pg.evaluate(D+"road(window.__dbg.map)"); pg.wait_for_timeout(60); chk('road')
+    pg.evaluate(D+"nikyu()"); pg.wait_for_timeout(60); chk('nikyu-intro')
+    pg.evaluate(D+"nikyuRun()"); pg.wait_for_timeout(60)
+    for q in range(40):
+        chk(f'nikyu-q{q}')
+        a=pg.evaluate("window.__nk.a"); n=pg.locator('.choice').count(); pg.locator('.choice').nth(a if q%3 else (a+1)%n).click(); pg.wait_for_timeout(20); chk(f'nikyu-q{q}-ans')
+        pg.locator('.actions .btn.primary').last.click(); pg.wait_for_timeout(20)
+    chk('nikyu-result'); pg.screenshot(path='/tmp/nikyu_result_%s.png' % ('big' if big else 'norm'), full_page=True)
     for pr in probs: print(pr)
     print('n probs',len(probs),'errs',errs[:10])

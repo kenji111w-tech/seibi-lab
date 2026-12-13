@@ -1,5 +1,5 @@
 // 第2章 エンジンの4つの行程（4サイクル・ディーゼル）：見てさわる と 練習問題
-import { STAGES, stageAt } from './engine.js?v=2026.12.11-111';
+import { STAGES, stageAt } from './engine.js?v=2026.12.11-112';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const list = shuffle([right, ...wrongs]); return Object.assign({ kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }, extra); };
@@ -7,16 +7,16 @@ const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const
 export const LESSON2 = [
   { text: 'エンジンの中では、【ピストン】が【シリンダー】の中を上下して、その動きを【クランク軸】が回転に変えます。「▶ 次の行程へ」を押すか、下の丸い所を指で時計回りに回してみよう。',
     toy: 'engine', goal: (s) => s.total >= 170,
-    done: 'ピストンが上下に動くと、コンロッド（ピストンとクランクをつなぐ棒）を通して、クランク軸が回ります。' },
+    done: 'ピストンが上下に動くと、【コンロッド】（ピストンとクランクをつなぐ棒）を通して、クランク軸が回ります。' },
   { text: 'ピストンがいちばん上に来た所を【上死点】、いちばん下を【下死点】といいます。ピストンを下死点まで動かそう。',
     toy: 'engine', goal: (s) => s.bdc,
-    done: '上死点から下死点まで、ちょうどクランク軸が半回転（180度）。この半回転を「1つの行程」といいます。' },
+    done: '上死点から下死点まで、ちょうどクランク軸が半回転（180度）。この半回転を「1つの【行程】」といいます。' },
   { text: 'クランク軸を回し続けて、【吸気】→【圧縮】→【膨張】→【排気】の4つを全部見よう。弁（上の2つ）が開くのは、どの行程かな。',
     toy: 'engine', goal: (s) => s.seen >= 4 && s.total >= 540,
     done: '吸気では吸気弁だけ、排気では排気弁だけが開きます。圧縮と膨張は、両方とも閉じています（閉じていないと、ガスがもれて力が出ません）。' },
   { text: '4つの行程で、クランク軸は何回転するかな。吸気のはじめにもどるまで、回してみよう。',
     toy: 'engine', goal: (s) => s.total >= 715,
-    done: '4つの行程でクランク軸は2回転（720度）。だから「4サイクル」のエンジンでは、2回転に1回だけ燃焼します。' },
+    done: '4つの行程でクランク軸は2回転（720度）。だから「【4サイクル】」のエンジンでは、2回転に1回だけ燃焼します。' },
   { text: '【ディーゼル】エンジンには、火花を飛ばす点火プラグがありません。空気をぎゅっと縮めると熱くなります。そこへ燃料をふきこむと、自然に火がつきます。膨張のはじめ（燃料をふきこむ所）を見よう。',
     toy: 'engine', goal: (s) => s.stage === 'pow',
     done: '圧縮で熱くなった空気に、まん中の噴射ノズルから燃料をふきこむと、火がつきます。燃えたガスがピストンを押し下げる、この行程だけが力を生みます。' },

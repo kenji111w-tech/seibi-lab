@@ -1,12 +1,12 @@
 // 第16章 灯火とバッテリの日常点検：見てさわる と 練習問題
 // 色は保安基準の細目告示、点検のしかたは国土交通省の手引（docs/FACTS.md 第16章）。尾灯は 2026-12-12 に告示で確かめた（赤色・夜間後方300m）。
-import { LIGHTS } from './lights16.js?v=2026.12.11-111';
+import { LIGHTS } from './lights16.js?v=2026.12.11-112';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain) => { const list = shuffle([right, ...wrongs]); return { kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }; };
 
 export const LESSON16 = [
-  { text: '日常点検の「車の周り」では、【灯火装置】（前照灯・制動灯など）と方向指示器を見ます（国土交通省の手引）。\n・エンジン・スイッチを入れて、点灯具合・点滅具合が悪くないか\n・レンズや反射器に、汚れ・変色・損傷がないか\n灯火の色は国の基準（保安基準）で決まっています：前照灯は白、方向指示器は橙、制動灯は赤、後退灯は白、尾灯は赤。', summary: true },
+  { text: '日常点検の「車の周り」では、【灯火装置】（【前照灯】・【制動灯】など）と方向指示器を見ます（国土交通省の手引）。\n・エンジン・スイッチを入れて、点灯具合・点滅具合が悪くないか\n・レンズや反射器に、汚れ・変色・損傷がないか\n灯火の色は国の基準（保安基準）で決まっています：前照灯は白、方向指示器は橙、制動灯は赤、【後退灯】は白、【尾灯】は赤。', summary: true },
   { text: 'スイッチやペダルで灯火を点けて、点かない灯（球切れなど）をさがそう。',
     toy: 'light', goal: (s) => s.ok,
     done: '灯火が点かないと、まわりの車にブレーキや曲がることが伝わりません。直してから運行します。後ろの灯は、ひとりでは見えにくいので、だれかに見てもらうなどして確かめます。' },

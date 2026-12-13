@@ -1,5 +1,5 @@
 // 第6章：電気（24V＝12Vバッテリー2個の直列、スタータ、オルタネータ、充電警告灯）。SVG・自作の絵
-import { E } from './mech.js?v=2026.12.11-122';
+import { E } from './mech.js?v=2026.12.11-123';
 
 // 2つのバッテリーのつなぎ方：none / series（直列） / parallel（並列）
 export const volts = (how) => how === 'series' ? 24 : how === 'parallel' ? 12 : 12;
@@ -93,7 +93,7 @@ export function chargeToy(host, opt = {}) {
     const p = document.createElement('p');
     p.textContent = st.cranking ? 'スタータの小さな歯車が、フライホイールの大きな歯車を回しています。バッテリーから大きな電気を使います。'
       : st.lamp ? '充電警告灯が点きました。オルタネータが発電できず、バッテリーの電気が減っていきます（このまま走ると、電気が足りなくなります）。'
-      : st.run ? 'エンジンがかかりました。ベルトで回るオルタネータが発電して、バッテリーを充電しています。'
+      : st.run ? 'エンジンがかかりました。エンジンの力で回るオルタネータが発電して、バッテリーを充電しています。'
       : '「スタータを回す」を押して、エンジンをかけよう。';
     info.append(p);
     if (opt.onChange) opt.onChange({ started: st.started, lamp: st.lamp, charge: st.charge });

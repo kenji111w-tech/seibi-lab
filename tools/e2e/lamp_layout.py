@@ -1,4 +1,4 @@
-# 警告灯の図鑑（一覧・14灯のくわしい画面）・警告灯クイズ・症状さがしを文字「大きい」390×844で開き、横はみ出し・エラーと、各灯の「対処法」「どこが悪そうか」の見出しがあるかを見る
+# 警告灯の図鑑（一覧・全灯のくわしい画面）・警告灯クイズ・症状さがしを文字「大きい」390×844で開き、横はみ出し・エラーと、各灯の「対処法」「どこが悪そうか」の見出しがあるかを見る
 import asyncio
 from playwright.async_api import async_playwright
 CHK="""()=>{const o=[];document.querySelectorAll('main *, .overlay *').forEach(e=>{const b=e.getBoundingClientRect();if(b.width&&(b.right>391||b.left<-1))o.push((e.className.baseVal??e.className)+':'+Math.round(b.right))});return {sw:document.documentElement.scrollWidth,o:o.slice(0,3)}}"""

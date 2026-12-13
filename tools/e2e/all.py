@@ -18,6 +18,8 @@ TESTS = [  # （名前, コマンド, 制限時間[秒]）
   ('sprac 練習の重なり', ['node', 'tools/e2e/sprac.mjs'], 300),
 ]
 def judge(out, code):
+  # キュッポ工房のバー（github.io）は作業場所から読み込めない。その読み込み失敗だけは数えない
+  out = re.sub(r"'?(error: )?Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'?,? ?", '', out)
   if code != 0 or 'Traceback' in out: return False, 'エラーで止まった'
   bad = []
   for m in re.finditer(r"errs \[(.*?)\]", out):

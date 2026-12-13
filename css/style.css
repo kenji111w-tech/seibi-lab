@@ -304,3 +304,10 @@ html.big .tl-box { grid-template-columns:repeat(2, 1fr); } html.big .tl-pick { f
 #other-games-slot { max-width:560px; margin:0 auto; padding:calc(8px + env(safe-area-inset-top)) 12px 0; }
 #other-games-slot:empty { display:none; }
 body:not(.on-title) #other-games-slot { display:none; }
+/* まとめ読み・試験直前 */
+.sum-jump { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+.sum-jump a { min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#fff; border:2px solid var(--line); font-weight:700; text-decoration:none; color:var(--ink, #1f2328); }
+.sum-ch { margin:18px 0; scroll-margin-top:70px; }
+.sum-ch h2 { font-size:1.15rem; margin:0 0 6px; }
+.sum-ch .msg { margin:8px 0; white-space:pre-line; }
+.sum-t { font-weight:700; margin-bottom:4px; color:var(--brand, #1f3a5f); }

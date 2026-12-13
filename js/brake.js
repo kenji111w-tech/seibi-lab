@@ -1,6 +1,6 @@
 // 第8章：エアブレーキ（コンプレッサ→タンク→ブレーキ・バルブ→ブレーキ・チャンバ→ドラム）、タンクの水抜き、排気ブレーキ。SVG・自作の絵
 // 空気圧の数値は車ごとにちがうので使わない（圧力計の「範囲」で表す）
-import { E } from './mech.js?v=2026.12.11-104';
+import { E } from './mech.js?v=2026.12.11-105';
 
 export function airToy(host, opt = {}) {
   const st = { run: false, p: 0.1, press: false, applied: false, released: false, water: opt.water ? 1 : 0, drained: false, hiss: 0, t: null };
@@ -84,7 +84,7 @@ export function slopeToy(host, opt = {}) {
     svg.innerHTML = '';
     E('rect', { x: 0, y: 0, width: 360, height: 220, rx: 14, class: 'toy-bg' }, svg);
     E('path', { d: 'M10 40 L350 150 L350 210 L10 210 Z', class: 's-hill' }, svg);
-    const x = 30 + st.pos * 290, y = 40 + (x - 10) * 110 / 340 - 18;
+    const x = 48 + st.pos * 270, y = 40 + (x - 10) * 110 / 340 - 13; // トラックが枠からはみ出さず、坂の上にのるように
     const tr = E('g', { transform: `translate(${x} ${y}) rotate(18)` }, svg);
     E('rect', { x: -30, y: -20, width: 44, height: 24, rx: 3, class: 's-box' }, tr); E('rect', { x: 14, y: -14, width: 18, height: 18, rx: 3, class: 's-cab' }, tr);
     E('circle', { cx: -20, cy: 6, r: 6, class: 'v-tire' }, tr); E('circle', { cx: 22, cy: 6, r: 6, class: 'v-tire' }, tr);

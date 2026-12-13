@@ -10,6 +10,7 @@ TESTS = [  # （名前, コマンド, 制限時間[秒]）
   ('rev3  画面のくずれ（大きい）', ['python3', 'tools/e2e/rev3.py', 'big'], 900),
   ('road  整備士への道', ['python3', 'tools/e2e/road.py'], 300),
   ('mock3 模擬テスト', ['python3', 'tools/e2e/mock3.py'], 300),
+  ('nikyu 二級の練習', ['python3', 'tools/e2e/nikyu.py'], 300),
   ('back  もどるの総点検', ['python3', 'tools/e2e/back.py', U, '整備の学校', '2'], 600),
   ('prac  練習の画面', ['python3', 'tools/e2e/prac_layout.py'], 300),
   ('test  確認テスト・模擬', ['python3', 'tools/e2e/test_layout.py'], 300),

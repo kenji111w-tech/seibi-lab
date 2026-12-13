@@ -44,3 +44,15 @@ export const SOURCES = [
 // 模擬テスト：各章から何問ずつ出すか（合計30問）
 export const MOCK_PLAN = { 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 1, 15: 1, 16: 1, 17: 1 };
 export const MOCK_N = 30, MOCK_PASS = 21;
+
+// 二級（総合）の練習：区分の名前と合格基準は細目（国自整第97号）のもの。
+// 区分ごとの問題数は、このアプリが決めた練習用の数（細目に問題数・配点は書いていない）。合計40問・28問以上かつ各区分40%以上
+// pool は [章, 問題の種類]。'lamp' は警告灯の図鑑のクイズ
+export const NIKYU = [
+  { a: 'エンジン等', n: 12, pool: [[2, 'order'], [2, 'valve'], [2, 'revs'], [2, 'angle'], [2, 'diesel'], [3, 'order'], [3, 'role'], [3, 'press'], [3, 'water'], [4, 'cool'], [4, 'lamp'], [4, 'safe'], [4, 'oil'], [5, 'turbo'], [5, 'dpf'], [5, 'urea'], [5, 'fuel'], [6, 'volt'], [6, 'role'], [6, 'jump'], [6, 'code']] },
+  { a: 'シャシ', n: 12, pool: [[7, 'order'], [7, 'ratio'], [7, 'diff'], [7, 'role'], [8, 'order'], [8, 'role'], [8, 'check'], [8, 'air'], [8, 'aux'], [9, 'job'], [9, 'data'], [9, 'check'], [12, 'flow'], [12, 'part'], [12, 'inspect'], [12, 'sign']] },
+  { a: '電子制御装置', n: 6, pool: [[15, 'tool'], [15, 'cert'], [15, 'obd'], [15, 'aim'], ['lamp', 'lamp'], ['lamp', 'lamp']] },
+  { a: '整備機器等', n: 5, pool: [[14, 'which'], [14, 'use'], [14, 'gap'], [1, 'torque'], [14, 'which']] },
+  { a: '法規', n: 5, pool: [[13, 'when'], [13, 'book'], [13, 'mgr'], [13, 'law'], [16, 'color'], [11, 'rule']] },
+];
+export const NIKYU_N = 40, NIKYU_PASS = 28, NIKYU_EACH = 0.4;

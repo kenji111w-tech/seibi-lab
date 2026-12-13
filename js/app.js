@@ -1,45 +1,45 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-112';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-112';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-112';
-import { engineToy } from './engine.js?v=2026.12.11-112';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-112';
-import { fuelToy } from './fuel.js?v=2026.12.11-112';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-112';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-112';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-112';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-112';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-112';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-112';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-112';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-112';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-112';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-112';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-112';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-112';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-112';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-112';
-import { truckToy } from './truck.js?v=2026.12.11-112';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-112';
-import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-112';
-import { steerToy, springToy } from './steer.js?v=2026.12.11-112';
-import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-112';
-import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-112';
-import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-112';
-import { toolToy, gapToy } from './tools14.js?v=2026.12.11-112';
-import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-112';
-import { scanToy, aimToy } from './ecu.js?v=2026.12.11-112';
-import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-112';
-import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-112';
-import { LESSON17, GENS17, PRACTICE17, TEST17 } from './ch17.js?v=2026.12.11-112';
-import { washToy, levelToy } from './cabin17.js?v=2026.12.11-112';
-import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS } from './road.js?v=2026.12.11-112';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-112';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-113';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-113';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-113';
+import { engineToy } from './engine.js?v=2026.12.11-113';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-113';
+import { fuelToy } from './fuel.js?v=2026.12.11-113';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-113';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-113';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-113';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-113';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-113';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-113';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-113';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-113';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-113';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-113';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-113';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-113';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-113';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-113';
+import { truckToy } from './truck.js?v=2026.12.11-113';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-113';
+import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-113';
+import { steerToy, springToy } from './steer.js?v=2026.12.11-113';
+import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-113';
+import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-113';
+import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-113';
+import { toolToy, gapToy } from './tools14.js?v=2026.12.11-113';
+import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-113';
+import { scanToy, aimToy } from './ecu.js?v=2026.12.11-113';
+import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-113';
+import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-113';
+import { LESSON17, GENS17, PRACTICE17, TEST17 } from './ch17.js?v=2026.12.11-113';
+import { washToy, levelToy } from './cabin17.js?v=2026.12.11-113';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS, NIKYU, NIKYU_N, NIKYU_PASS, NIKYU_EACH } from './road.js?v=2026.12.11-113';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-113';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-112';
+const APP_VERSION = '2026.12.11-113';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11, 12: LESSON12, 13: LESSON13, 14: LESSON14, 15: LESSON15, 16: LESSON16, 17: LESSON17 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11, 12: GENS12, 13: GENS13, 14: GENS14, 15: GENS15, 16: GENS16, 17: GENS17 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11, 12: PRACTICE12, 13: PRACTICE13, 14: PRACTICE14, 15: PRACTICE15, 16: PRACTICE16, 17: PRACTICE17 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11, 12: TEST12, 13: TEST13, 14: TEST14, 15: TEST15, 16: TEST16, 17: TEST17 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -53,6 +53,7 @@ function load() {
   s.rev = obj(s.rev); // 苦手の復習：'章:問題の種類' → { a: 最近5回の結果（1正解 0まちがい、左が新しい）, t: 表示名 }
   for (const k of Object.keys(s.rev)) { const v = obj(s.rev[k]); if (!/^\d+:[A-Za-z0-9_]+$/.test(k) || !Array.isArray(v.a)) { delete s.rev[k]; continue; } v.a = v.a.filter(x => x === 0 || x === 1).slice(0, 5); v.t = typeof v.t === 'string' ? v.t.slice(0, 40) : ''; s.rev[k] = v; }
   s.mock = obj(s.mock); s.mock.best = Math.min(MOCK_N, Math.max(0, Math.floor(Number(s.mock.best)) || 0)); s.mock.tries = Math.max(0, Math.floor(Number(s.mock.tries)) || 0);
+  s.nikyu = obj(s.nikyu); s.nikyu.best = Math.min(NIKYU_N, Math.max(0, Math.floor(Number(s.nikyu.best)) || 0)); s.nikyu.tries = Math.max(0, Math.floor(Number(s.nikyu.tries)) || 0); s.nikyu.passed = s.nikyu.passed === true;
   return s;
 }
 let save = load();
@@ -358,6 +359,8 @@ function road(back) {
     h('button', { cls: 'step', on: { click: roadPath } }, h('b', {}, '③ 資格を取るまでの道のり'), h('small', {}, '実務経験 → 学科 → 実技')),
     h('button', { cls: 'step' + (m.best >= MOCK_PASS ? ' done' : ''), on: { click: mock } }, h('b', {}, `④ 模擬テスト（${MOCK_N}問）`),
       h('small', {}, m.tries ? `最高 ${m.best}/${MOCK_N}（${MOCK_PASS}問以上で合格の目安）` : `第1〜17章の問題から出ます。${MOCK_PASS}問以上で合格の目安`)),
+    h('button', { cls: 'step' + (save.nikyu.passed ? ' done' : ''), on: { click: nikyu } }, h('b', {}, `⑤ 二級（総合）の練習（${NIKYU_N}問）`),
+      h('small', {}, save.nikyu.tries ? `最高 ${save.nikyu.best}/${NIKYU_N}（${NIKYU_PASS}問以上、かつ区分ごとに4割以上で合格の目安）` : `学科の5つの区分から出ます。${NIKYU_PASS}問以上、かつ区分ごとに4割以上で合格の目安`)),
     h('div', { cls: 'road-src' }, h('b', {}, '出典'), h('ul', {}, SOURCES.map(x => h('li', {}, x)))));
 }
 function roadKinds() {
@@ -433,6 +436,65 @@ function mock() {
   one(0);
 }
 
+// ---------- 二級（総合）の練習 ----------
+const need = (A) => Math.ceil(A.n * NIKYU_EACH - 1e-9); // 区分ごとの4割（切り上げ）
+function nikyuPlan() {
+  const plan = [];
+  NIKYU.forEach((A, ai) => {
+    const pool = shuffle(A.pool.slice()), got = [];
+    while (got.length < A.n) got.push(...shuffle(pool.slice()).slice(0, A.n - got.length));
+    got.forEach(([n, name]) => plan.push({ ai, n, name }));
+  });
+  return shuffle(plan);
+}
+function nikyuIntro() {
+  return h('div', { cls: 'mock-ch' }, NIKYU.map(A => h('div', { cls: 'mock-row' }, h('span', {}, A.a), h('b', {}, `${A.n}問（${need(A)}問以上）`))));
+}
+function nikyu() {
+  screen('二級（総合）の練習', road,
+    h('p', { cls: 'guide' }, `二級（総合）の学科の5つの区分から、${NIKYU_N}問出します。${NIKYU_PASS}問以上で、しかも区分ごとに4割以上正解すると、合格の目安です。`),
+    nikyuIntro(),
+    h('p', { cls: 'small' }, '区分の名前と合格の基準（満点の7割以上、かつ区分ごとに配点の4割以上）は、国の資料（自動車整備士技能検定規則の細目）のものです。問題の数と、区分ごとの問題の数は、このアプリが決めた練習用で、本番の数ではありません。問題も本番の問題ではなく、このアプリの問題です。'),
+    h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: road } }, 'もどる'), h('button', { cls: 'btn primary', on: { click: nikyuRun } }, 'はじめる')));
+}
+function nikyuRun() {
+  const plan = nikyuPlan(), rec = [], used = new Set();
+  const one = (k) => {
+    const P = plan[k], isLamp = P.n === 'lamp';
+    const gen = isLamp ? lampQuiz : GENS[P.n][P.name];
+    let prob = gen();
+    for (let t = 0; t < 20 && used.has(sig(prob) + (prob.lamp || '')); t++) prob = gen(); // 同じ問題が2回出ないように
+    used.add(sig(prob) + (prob.lamp || '')); window.__nk = { a: prob.answer, s: sig(prob) + (prob.lamp || '') }; // テスト用
+    const view = problemView(prob, {
+      nextLabel: k < plan.length - 1 ? 'つぎの問題' : '結果を見る', onNext: () => k < plan.length - 1 ? one(k + 1) : result(),
+      onResult: (ok) => { rec.push({ ok, prob, P }); if (!isLamp) record(P.n, P.name, ok, prob.title); }
+    });
+    const L = prob.lamp ? LAMPS.find(x => x.id === prob.lamp) : null;
+    if (L) view.splice(1, 0, h('div', { cls: 'fig-host lamp-fig' }, svgEl(lampSvg(L, 96))));
+    screen(`二級の練習 ${k + 1}/${plan.length}`, () => k === 0 ? nikyu() : overlay([h('h3', {}, '二級の練習をやめますか？'), h('p', {}, 'ここまでの答えは消えます。'), h('button', { cls: 'btn primary', on: { click: road } }, 'やめる')], 'つづける'),
+      h('p', { cls: 'counter' }, `${NIKYU[P.ai].a}（${isLamp ? '警告灯の図鑑' : `第${P.n}章`}から）`), ...view);
+  };
+  const result = () => {
+    const score = rec.filter(r => r.ok).length;
+    const by = NIKYU.map(() => [0, 0]); rec.forEach(r => { by[r.P.ai][1]++; if (r.ok) by[r.P.ai][0]++; });
+    const short = NIKYU.filter((A, i) => by[i][0] < need(A));
+    const pass = score >= NIKYU_PASS && !short.length;
+    save.nikyu.tries++; save.nikyu.best = Math.max(save.nikyu.best, score); if (pass) save.nikyu.passed = true; store();
+    const msg = pass ? '合格の目安をこえました！'
+      : score < NIKYU_PASS ? `合格の目安は${NIKYU_PASS}問。あと${NIKYU_PASS - score}問。` + (short.length ? `さらに「${short.map(A => A.a).join('」「')}」が4割に足りません。` : '')
+      : `合計は${NIKYU_PASS}問をこえましたが、「${short.map(A => A.a).join('」「')}」が4割に足りません。二級は区分ごとの4割も必要です。`;
+    screen('二級の練習の結果', road,
+      h('div', { cls: 'result ' + (pass ? 'ok' : 'ng') }, h('p', { cls: 'score' }, `${score} / ${plan.length}`), h('p', {}, msg),
+        h('p', { cls: 'small' }, '1問1点として数えています。問題の数は練習用で、本番の数ではありません。')),
+      h('div', { cls: 'mock-ch' }, NIKYU.map((A, i) => h('div', { cls: 'mock-row' + (by[i][0] < need(A) ? ' ng' : '') }, h('span', {}, A.a + (by[i][0] < need(A) ? '（4割に足りない）' : '')), h('b', {}, `${by[i][0]}/${by[i][1]}`)))),
+      rec.some(r => !r.ok) ? h('p', { cls: 'small' }, 'ふりかえり：') : null,
+      ...rec.map((r, i) => r.ok ? null : h('div', { cls: 'review-q ng' }, h('b', {}, `${i + 1}. ×　${NIKYU[r.P.ai].a}　${r.prob.title}`), h('p', { cls: 'small' }, r.prob.text), h('p', { cls: 'small' }, '答え：' + r.prob.choices[r.prob.answer] + '。' + r.prob.explain),
+        r.P.n === 'lamp' ? h('button', { cls: 'btn toy-b', on: { click: lamps } }, '警告灯の図鑑へ') : isOpen(r.P.n) ? h('button', { cls: 'btn toy-b', on: { click: () => practice(r.P.n, 0, null) } }, `第${r.P.n}章の練習へ`) : null)),
+      h('div', { cls: 'actions' }, h('button', { cls: 'btn', on: { click: nikyuRun } }, 'もう一度'), h('button', { cls: 'btn primary', on: { click: road } }, 'もどる')));
+  };
+  one(0);
+}
+
 // ---------- 🔁 苦手の復習 ----------
 function record(n, name, ok, title) {
   const k = n + ':' + name, v = save.rev[k] = save.rev[k] || { a: [], t: '' };
@@ -464,5 +526,5 @@ function reviewPractice(pool, last) {
   }));
 }
 
-window.__dbg = { reviewScreen, road, roadKinds, roadExam, roadPath, mock, lesson, chapter, practice, test, map, words, lamps, lampPractice, search, searchSymptoms, GENS, LESSONS };
+window.__dbg = { reviewScreen, nikyu, nikyuRun, nikyuPlan, road, roadKinds, roadExam, roadPath, mock, lesson, chapter, practice, test, map, words, lamps, lampPractice, search, searchSymptoms, GENS, LESSONS };
 title();

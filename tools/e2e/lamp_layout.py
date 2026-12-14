@@ -24,7 +24,7 @@ async def main():
       c=pg.locator('.choice:not([disabled]):visible')
       if await c.count(): await c.last.click(); await pg.wait_for_timeout(120); await chk(f'lp{i}a')
       if i==0: await pg.screenshot(path='/tmp/L_prac.png',full_page=True)
-    for q in ['水温','煙','ナット','尿素','ブレーキ','zzz']:
+    for q in ['水温','煙','ナット','尿素','ブレーキ','zzz','排気ブレーキが効かない','エアコンをつけるとキュルキュル鳴く','ミラーが曇る','油圧警告灯','アイドリングが不安定','尿素噴射異常']:
       await pg.evaluate('__dbg.search()'); await pg.wait_for_timeout(100)
       await pg.locator('main input').fill(q); await pg.wait_for_timeout(200); await chk('s'+q)
       if q=='煙': await pg.screenshot(path='/tmp/L_s.png',full_page=True)

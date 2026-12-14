@@ -1,45 +1,45 @@
 // 画面の流れ：タイトル → 章の地図 → 見てさわる / 練習 / 確認テスト、ことば
-import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-124';
-import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-124';
-import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-124';
-import { engineToy } from './engine.js?v=2026.12.11-124';
-import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-124';
-import { fuelToy } from './fuel.js?v=2026.12.11-124';
-import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-124';
-import { coolToy, oilToy } from './cool.js?v=2026.12.11-124';
-import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-124';
-import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-124';
-import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-124';
-import { battToy, chargeToy } from './elec.js?v=2026.12.11-124';
-import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-124';
-import { driveToy, diffToy } from './drive.js?v=2026.12.11-124';
-import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-124';
-import { airToy, slopeToy } from './brake.js?v=2026.12.11-124';
-import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-124';
-import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-124';
-import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-124';
-import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-124';
-import { truckToy } from './truck.js?v=2026.12.11-124';
-import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, checkToy } from './ch11.js?v=2026.12.11-124';
-import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-124';
-import { steerToy, springToy } from './steer.js?v=2026.12.11-124';
-import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-124';
-import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-124';
-import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-124';
-import { toolToy, gapToy } from './tools14.js?v=2026.12.11-124';
-import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-124';
-import { scanToy, aimToy } from './ecu.js?v=2026.12.11-124';
-import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-124';
-import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-124';
-import { LESSON17, GENS17, PRACTICE17, TEST17 } from './ch17.js?v=2026.12.11-124';
-import { washToy, levelToy } from './cabin17.js?v=2026.12.11-124';
-import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS, NIKYU, NIKYU_N, NIKYU_PASS, NIKYU_EACH } from './road.js?v=2026.12.11-124';
-import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-124';
+import { CHAPTERS, WORDS, WORD_GROUPS } from './content.js?v=2026.12.11-125';
+import { LESSON1, GENS1, PRACTICE1, TEST1 } from './ch1.js?v=2026.12.11-125';
+import { LESSON2, GENS2, PRACTICE2, TEST2 } from './ch2.js?v=2026.12.11-125';
+import { engineToy } from './engine.js?v=2026.12.11-125';
+import { LESSON3, GENS3, PRACTICE3, TEST3 } from './ch3.js?v=2026.12.11-125';
+import { fuelToy } from './fuel.js?v=2026.12.11-125';
+import { LESSON4, GENS4, PRACTICE4, TEST4 } from './ch4.js?v=2026.12.11-125';
+import { coolToy, oilToy } from './cool.js?v=2026.12.11-125';
+import { LESSON5, GENS5, PRACTICE5, TEST5 } from './ch5.js?v=2026.12.11-125';
+import { turboToy, dpfToy, ureaToy } from './exhaust.js?v=2026.12.11-125';
+import { LESSON6, GENS6, PRACTICE6, TEST6 } from './ch6.js?v=2026.12.11-125';
+import { battToy, chargeToy } from './elec.js?v=2026.12.11-125';
+import { LESSON7, GENS7, PRACTICE7, TEST7 } from './ch7.js?v=2026.12.11-125';
+import { driveToy, diffToy } from './drive.js?v=2026.12.11-125';
+import { LESSON8, GENS8, PRACTICE8, TEST8 } from './ch8.js?v=2026.12.11-125';
+import { airToy, slopeToy } from './brake.js?v=2026.12.11-125';
+import { LESSON9, GENS9, PRACTICE9, TEST9 } from './ch9.js?v=2026.12.11-125';
+import { nutJobToy, markToy } from './wheel.js?v=2026.12.11-125';
+import { LAMPS, lampSvg, lampQuiz } from './lamps.js?v=2026.12.11-125';
+import { LESSON10, GENS10, PRACTICE10, TEST10 } from './ch10.js?v=2026.12.11-125';
+import { truckToy } from './truck.js?v=2026.12.11-125';
+import { LESSON11, GENS11, PRACTICE11, TEST11, SYMPTOMS, CHECKS, checkToy } from './ch11.js?v=2026.12.11-125';
+import { LESSON12, GENS12, PRACTICE12, TEST12 } from './ch12.js?v=2026.12.11-125';
+import { steerToy, springToy } from './steer.js?v=2026.12.11-125';
+import { LESSON13, GENS13, PRACTICE13, TEST13 } from './ch13.js?v=2026.12.11-125';
+import { calToy, bookToy, mgrToy } from './rules.js?v=2026.12.11-125';
+import { LESSON14, GENS14, PRACTICE14, TEST14 } from './ch14.js?v=2026.12.11-125';
+import { toolToy, gapToy } from './tools14.js?v=2026.12.11-125';
+import { LESSON15, GENS15, PRACTICE15, TEST15 } from './ch15.js?v=2026.12.11-125';
+import { scanToy, aimToy } from './ecu.js?v=2026.12.11-125';
+import { LESSON16, GENS16, PRACTICE16, TEST16 } from './ch16.js?v=2026.12.11-125';
+import { lightToy, battLevelToy } from './lights16.js?v=2026.12.11-125';
+import { LESSON17, GENS17, PRACTICE17, TEST17 } from './ch17.js?v=2026.12.11-125';
+import { washToy, levelToy } from './cabin17.js?v=2026.12.11-125';
+import { CHECKED, KINDS, EXAMS, PATH, SOURCES, MOCK_PLAN, MOCK_N, MOCK_PASS, NIKYU, NIKYU_N, NIKYU_PASS, NIKYU_EACH } from './road.js?v=2026.12.11-125';
+import { gearToy, leverToy, wrenchToy, E, layoutGears, gearPath, gearAngles, gearR, MOD } from './mech.js?v=2026.12.11-125';
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const KEY = 'seibi-lab-v1';
-const APP_VERSION = '2026.12.11-124';
+const APP_VERSION = '2026.12.11-125';
 const LESSONS = { 1: LESSON1, 2: LESSON2, 3: LESSON3, 4: LESSON4, 5: LESSON5, 6: LESSON6, 7: LESSON7, 8: LESSON8, 9: LESSON9, 10: LESSON10, 11: LESSON11, 12: LESSON12, 13: LESSON13, 14: LESSON14, 15: LESSON15, 16: LESSON16, 17: LESSON17 };
 const GENS = { 1: GENS1, 2: GENS2, 3: GENS3, 4: GENS4, 5: GENS5, 6: GENS6, 7: GENS7, 8: GENS8, 9: GENS9, 10: GENS10, 11: GENS11, 12: GENS12, 13: GENS13, 14: GENS14, 15: GENS15, 16: GENS16, 17: GENS17 }, PRACTICE = { 1: PRACTICE1, 2: PRACTICE2, 3: PRACTICE3, 4: PRACTICE4, 5: PRACTICE5, 6: PRACTICE6, 7: PRACTICE7, 8: PRACTICE8, 9: PRACTICE9, 10: PRACTICE10, 11: PRACTICE11, 12: PRACTICE12, 13: PRACTICE13, 14: PRACTICE14, 15: PRACTICE15, 16: PRACTICE16, 17: PRACTICE17 }, TEST = { 1: TEST1, 2: TEST2, 3: TEST3, 4: TEST4, 5: TEST5, 6: TEST6, 7: TEST7, 8: TEST8, 9: TEST9, 10: TEST10, 11: TEST11, 12: TEST12, 13: TEST13, 14: TEST14, 15: TEST15, 16: TEST16, 17: TEST17 };
 const PASS = 4; // 確認テスト：5問中4問で合格
@@ -317,19 +317,79 @@ export function searchSymptoms(q) {
     toks.forEach(t => { let h = 0; ws.forEach(w => { if (w.length >= 1 && t.includes(w)) { sc += w.length; h = 1; } else if (t.length >= 1 && w.includes(t)) { sc += t.length; h = 1; } }); hit += h; });
     return { x, sc, hit }; }).filter(o => o.sc > 0).sort((a, b) => b.hit - a.hit || b.sc - a.sc).map(o => o.x);
 }
+// 1文字ずつ同じ長さでそろえる（場所がずれないように）：全角半角・大文字小文字・カタカナ→ひらがな
+const kc = (c) => { const n = c.normalize('NFKC').toLowerCase()[0] || c; return /[\u30a1-\u30f6]/.test(n) ? String.fromCharCode(n.charCodeAt(0) - 0x60) : n; };
+const plain = (t) => String(t || '').replace(/[【】]/g, '');
+function textIndex() {
+  const out = [];
+  CHAPTERS.forEach(C => (LESSONS[C.no] || []).forEach((st, i) => {
+    const t = plain(st.text) + (st.done ? '\n' + plain(typeof st.done === 'string' ? st.done : '') : '');
+    out.push({ where: `第${C.no}章 ${C.title} ／ 見てさわる ${i + 1}`, text: t, go: isOpen(C.no) ? () => lesson(C.no, i) : (st.summary ? () => summaries(search) : null), goLabel: isOpen(C.no) ? 'ここを開く' : 'まとめ読みで見る', note: `第${C.no}章が開くと見られます（前の章に合格すると開きます）。` });
+  }));
+  WORDS.forEach(w => out.push({ where: `ことば「${w[0]}」`, text: w[0] + '：' + w[1], go: () => wordPop(w), goLabel: 'ことばを見る' }));
+  LAMPS.forEach(L => out.push({ where: `警告灯の図鑑「${L.name}」`, text: [L.name, L.means, ...[].concat(L.action || []), L.where].filter(Boolean).map(plain).join('\n'), go: () => lamp(L), goLabel: '図鑑で見る' }));
+  CHECKS.forEach(c => out.push({ where: `日常点検の項目（${c.area}）「${c.item}」`, text: [c.item, 'よい例：' + c.ok, 'よくない例：' + c.ng, c.fix].filter(Boolean).join('\n'), go: isOpen(11) ? () => chapter(11) : null, goLabel: '第11章を見る', note: '第11章が開くと見られます。' }));
+  SYMPTOMS.forEach(x => out.push({ where: `症状「${x.s}」`, text: x.s + '\nまず：' + x.do + (x.path ? '\n' + x.path.t + '：' + x.path.parts.join(' → ') : ''), go: null, note: 'この画面の上の「症状」にもあります。' }));
+  return out;
+}
+let TEXT_IDX = null;
+// 「・」や空白は無視してくらべる（「ファンベルト」で「ファン・ベルト」も見つかる）。見つけた場所は元の文の位置にもどす
+const SKIP = /[・･\s\u3000]/;
+function squash(t) { const a = Array.from(t), k = [], map = []; a.forEach((c, i) => { if (!SKIP.test(c)) { k.push(kc(c)); map.push(i); } }); return { k: k.join(''), map }; }
+function findText(toks) {
+  if (!TEXT_IDX) TEXT_IDX = textIndex();
+  const ks = toks.map(t => squash(t).k).filter(Boolean);
+  const res = [];
+  TEXT_IDX.forEach(e => {
+    const sq = squash(e.text); const pos = ks.map(k => sq.k.indexOf(k));
+    if (ks.length && pos.every(p => p >= 0)) { const a = sq.map[pos[0]], b = sq.map[pos[0] + ks[0].length - 1]; res.push(Object.assign({}, e, { at: a, len: b - a + 1 })); }
+  });
+  return res;
+}
+const EXTRA_TERMS = ['噴射', '異常', '漏れ', '水漏れ', 'ホース', 'ベルト', 'EGR', '警告灯', 'オイル', '冷却水', 'ブレーキ', 'タイヤ', 'ナット', 'バッテリ', 'ラジエータ', 'ポンプ', 'フィルタ', 'ランプ', '点滅', '点灯', '煙', '音', '臭い', 'エンジン', 'ハンドル', '圧力', '空気', 'エア', '燃料', '軽油', '尿素', 'すす', 'DPF', 'SCR', 'ターボ', 'クラッチ', 'ワイパー', 'ウォッシャ'];
+let VOCAB = null;
+function splitTerms(q) {
+  if (!VOCAB) { const v = new Set(EXTRA_TERMS); SYMPTOMS.forEach(x => x.words.forEach(w => v.add(w))); WORDS.forEach(w => v.add(w[0].split(/[（(]/)[0])); LAMPS.forEach(L => v.add(L.name)); VOCAB = [...v].filter(w => squash(w).k.length >= 1).sort((a, b) => squash(b).k.length - squash(a).k.length); }
+  const qk = squash(q).k, got = [];
+  VOCAB.forEach(w => { const k = squash(w).k; if (k.length >= (/[^\u0000-\u00ff]/.test(w) ? 1 : 2) && qk.includes(k) && !got.some(g => squash(g).k.includes(k))) got.push(w); });
+  return got.filter(w => squash(w).k.length >= 2 || got.length === 1).sort((a, b) => qk.indexOf(squash(a).k) - qk.indexOf(squash(b).k));
+}
+function findAny(terms) {
+  if (!TEXT_IDX) TEXT_IDX = textIndex();
+  const ks = terms.map(t => squash(t).k);
+  return TEXT_IDX.map(e => { const sq = squash(e.text); const pos = ks.map(k => sq.k.indexOf(k)); const n = pos.filter(p => p >= 0).length; const j = pos.findIndex(p => p >= 0);
+    return n ? Object.assign({}, e, { n, at: sq.map[pos[j]], len: sq.map[pos[j] + ks[j].length - 1] - sq.map[pos[j]] + 1 }) : null; })
+    .filter(Boolean).sort((a, b) => b.n - a.n);
+}
+function snip(text, at, len) {
+  const a = Array.from(text), s0 = Math.max(0, at - 30), e0 = Math.min(a.length, at + len + 50);
+  return h('span', {}, (s0 ? '…' : '') + a.slice(s0, at).join(''), h('mark', {}, a.slice(at, at + len).join('')), a.slice(at + len, e0).join('') + (e0 < a.length ? '…' : ''));
+}
 function search(back) {
-  const input = h('input', { type: 'search', cls: 'search-in', placeholder: '例：水温、煙、ナット、尿素', 'aria-label': '症状をさがす' });
+  const input = h('input', { type: 'search', cls: 'search-in', placeholder: '例：水温、尿素噴射異常、EGR、ファンベルト', 'aria-label': '症状をさがす' });
   const list = h('div', {});
   const draw = () => {
     const q = input.value.trim(); list.innerHTML = '';
     const hits = q ? searchSymptoms(q) : SYMPTOMS;
     (hits.length ? hits : SYMPTOMS).forEach(x => list.append(h('div', { cls: 'sym' }, h('b', {}, x.s), h('p', {}, 'まず：' + x.do),
+      x.path ? h('div', { cls: 'sym-path' }, h('p', { cls: 'sym-pt' }, '🔧 ' + x.path.t), h('ol', {}, x.path.parts.map(pt => h('li', {}, pt))), h('p', { cls: 'small' }, '出典：' + x.path.src)) : null,
       x.lamp ? h('button', { cls: 'btn toy-b', on: { click: () => lamp(LAMPS.find(l => l.id === x.lamp)) } }, '警告灯の図鑑で見る') : null,
       ...[].concat(x.ch || []).filter(isOpen).map(c => h('button', { cls: 'btn toy-b', on: { click: () => chapter(c) } }, `第${c}章を見る`)))));
     if (q && !hits.length) list.prepend(h('p', { cls: 'small' }, '近いものが見つからないので、ぜんぶ出しています。'));
+    // アプリの中で、入れたことばが出てくる所（ことばごとに、ぜんぶの章・ことば・警告灯から）
+    const toks = q.split(/[\s　、,]+/).filter(t => t.length >= 2 || /[^\u0000-\u00ff]/.test(t));
+    if (toks.length) {
+      let found = findText(toks), used = toks;
+      // そのままの文で見つからないときは、文の中のことば（例：尿素噴射異常→尿素・噴射・異常）に分けてさがす
+      if (!found.length) { const ts = splitTerms(q); if (ts.length) { used = ts; found = findAny(ts); } }
+      list.append(h('h3', { cls: 'wg', id: 'ft-head' }, `📖 アプリの中で「${used.join('」「')}」が出てくる所（${found.length}か所）`));
+      if (!found.length) list.append(h('p', { cls: 'small' }, '見つかりませんでした。ことばを短くしてみよう（ひらがな・カタカナはどちらでも同じに見ます）。'));
+      found.slice(0, 60).forEach(f => list.append(h('div', { cls: 'sym ft' }, h('p', { cls: 'ft-where' }, f.where), h('p', {}, snip(f.text, f.at, f.len)), f.go ? h('button', { cls: 'btn toy-b', on: { click: f.go } }, f.goLabel) : h('p', { cls: 'small' }, f.note || ''))));
+      if (found.length > 60) list.append(h('p', { cls: 'small' }, `ほかに${found.length - 60}か所あります。ことばを足して、しぼりこんでください。`));
+    }
   };
   input.addEventListener('input', draw);
-  screen('🔍 症状からさがす', back || map, h('p', { cls: 'guide' }, '困っていることのことばを入れると、近い症状と、まずすることが出ます。ここにないことや、わからないときは、安全な場所に止めて、整備管理者や整備工場に相談してください。'), input, list);
+  screen('🔍 症状からさがす', back || map, h('p', { cls: 'guide' }, '困っていることのことばを入れると、近い症状と、まずすること、関係する部品の通り道が出ます。下には、アプリの中でそのことばが出てくる所も、ぜんぶ出ます。ここにないことや、わからないときは、安全な場所に止めて、整備管理者や整備工場に相談してください。'), input, list);
   draw();
 }
 

@@ -1,6 +1,6 @@
 // 第2章：1つのシリンダーの4サイクル・ディーゼルを、クランクを回して動かす（SVG・自作の絵）
-// 弁は、わかりやすくするため行程の区切りで開け閉めする（本物は少し早く開き、少し遅く閉じる）
-import { E } from './mech.js?v=2026.12.11-136';
+// 弁は、わかりやすくするため行程の区切りで開け閉めする（本物は区切りちょうどとはかぎらない：Honda R&D Technical Review 18-1 の吸気弁遅閉じ）
+import { E } from './mech.js?v=2026.12.11-137';
 
 export const STAGES = [
   { key: 'in', name: '吸気', from: 0, note: '吸気弁が開いて、ピストンが下がりながら空気だけを吸いこむ' },
@@ -94,7 +94,7 @@ export function engineToy(host, opt = {}) {
   const b1 = document.createElement('button'); b1.className = 'btn toy-b'; b1.textContent = '▶ 次の行程へ（半回転）'; b1.onclick = () => go(180);
   const b0 = document.createElement('button'); b0.className = 'btn toy-b'; b0.textContent = 'もとにもどす'; b0.onclick = () => { if (anim) { cancelAnimationFrame(anim); anim = null; } st.a = opt.start || 0; st.total = 0; draw(); };
   const row = document.createElement('div'); row.className = 'toy-btns'; row.append(b1, b0);
-  const tip = document.createElement('p'); tip.className = 'small'; tip.textContent = '下の丸い所（クランク軸）を、指で時計回りに回しても動きます。図は、わかりやすくするため、行程の区切りで弁を開け閉めしています（本物は少し早く開き、少し遅く閉じます）。';
+  const tip = document.createElement('p'); tip.className = 'small'; tip.textContent = '下の丸い所（クランク軸）を、指で時計回りに回しても動きます。図は、わかりやすくするため、行程の区切りで弁を開け閉めしています（本物のエンジンでは、弁を開け閉めする時期は、ちょうど区切りとはかぎりません）。';
   ctr.append(row, tip);
   draw();
   return { get state() { return { a: st.a, total: st.total }; }, go };

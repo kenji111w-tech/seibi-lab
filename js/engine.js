@@ -1,6 +1,6 @@
 // 第2章：1つのシリンダーの4サイクル・ディーゼルを、クランクを回して動かす（SVG・自作の絵）
 // 弁は、わかりやすくするため行程の区切りで開け閉めする（本物は区切りちょうどとはかぎらない：Honda R&D Technical Review 18-1 の吸気弁遅閉じ）
-import { E } from './mech.js?v=138';
+import { E } from './mech.js?v=139';
 
 export const STAGES = [
   { key: 'in', name: '吸気', from: 0, note: '吸気弁が開いて、ピストンが下がりながら空気だけを吸いこむ' },

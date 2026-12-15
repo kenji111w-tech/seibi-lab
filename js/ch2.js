@@ -1,5 +1,5 @@
 // 第2章 エンジンの4つの行程（4サイクル・ディーゼル）：見てさわる と 練習問題
-import { STAGES, stageAt } from './engine.js?v=138';
+import { STAGES, stageAt } from './engine.js?v=139';
 const pick = (a) => a[Math.random() * a.length | 0];
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const list = shuffle([right, ...wrongs]); return Object.assign({ kind: 'quiz', topic, title, text, choices: list, answer: list.indexOf(right), explain }, extra); };
@@ -7,7 +7,7 @@ const quiz = (topic, title, text, right, wrongs, explain, extra = {}) => { const
 export const LESSON2 = [
   { text: 'エンジンの中では、【ピストン】が【シリンダー】の中を上下して、その動きを【クランク軸】が回転に変えます。「▶ 次の行程へ」を押すか、下の丸い所を指で時計回りに回してみよう。',
     toy: 'engine', goal: (s) => s.total >= 170,
-    done: 'ピストンが上下に動くと、【コンロッド】（ピストンとクランクをつなぐ棒）を通して、クランク軸が回ります。' },
+    done: 'ピストンが上下に動くと、【コンロッド】（ピストンとクランクをつなぐ棒）を通して、クランク軸が回ります。\n（たとえ）自転車で、ひざの上下の動きをペダルとクランクがぐるぐる回る動きに変えるのと同じしくみです。' },
   { text: 'ピストンがいちばん上に来た所を【上死点】、いちばん下を【下死点】といいます。ピストンを下死点まで動かそう。',
     toy: 'engine', goal: (s) => s.bdc,
     done: '上死点から下死点まで、ちょうどクランク軸が半回転（180度）。この半回転を「1つの【行程】」といいます。' },
